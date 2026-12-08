@@ -5,6 +5,7 @@
 | :--- | :--- | :--- |
 | Voice-over (Egyptian female) | edge-tts, voice ar-EG-SalmaNeural, rate +6% | Works. Needs `--proxy "$HTTPS_PROXY"`. Unofficial free service, may stop. |
 | Voice-over (male) | ar-EG-ShakirNeural | Failed twice (service closed connection). |
+| Voice-over (Egyptian, local) | VoiceTut-TTS (Apache-2.0), CPU venv in scratchpad | Works. About 25 s of compute per 6 s of speech. 4 female samples sent for review. User rejected Salma pronunciation. |
 | Silence trim, loudness | FFmpeg (silenceremove, loudnorm to -14 LUFS) | Works |
 | Animation and render | Remotion 4.0.549 + Chromium headless shell | Works. 50 s Short renders in about 90 s. |
 | Arabic font | @fontsource/cairo (npm) | Works, RTL correct |
