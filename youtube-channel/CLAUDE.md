@@ -15,3 +15,4 @@ Goal: Faceless Egyptian-dialect YouTube channel about personal money, run with m
 - Competitors and gaps -> docs/competitors.md
 - Channel identity, name, playlists -> docs/identity.md
 - Production tools and how they were tested -> docs/production-stack.md
+- How the user records voice-overs -> docs/recording-guide.md

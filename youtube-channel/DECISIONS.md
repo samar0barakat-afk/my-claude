@@ -8,3 +8,4 @@ Append only. Newest at bottom. Supersede, never edit.
 - 2026-12-08: Video engine = Remotion + FFmpeg (free, browser renders Arabic RTL correctly).
 - 2026-12-08: Proposed channel name "فلوسك بالمصري", colors green/gold/cream, font Cairo.
 - 2026-12-08: User rejected edge-tts Salma (wrong pronunciation). Testing VoiceTut-TTS (free, Egyptian, Apache-2.0).
+- 2026-12-08: VoiceTut rejected (dialect not right). Voice = the user's own recording, once a week. AI voices dropped.

@@ -14,6 +14,10 @@
 | Upload, schedule, analytics | YouTube Data API | Not connected yet |
 | AI images or video | None free here | Paid options to be listed for the user |
 
+## Voice is the user's own recording (decided 2026-12-08)
+- `python3 scripts/process_voice.py drafts/<id> <recording>` cleans the recording (high-pass, denoise, compressor, loudness) and splits it at the 2 s pauses into audio/<scene>.wav plus timing.json.
+- Self-tested on a synthetic recording: 8 of 8 sentences split correctly.
+
 ## Pipeline commands
 1. Write `drafts/<id>/script.json` (scenes with type and narration).
 2. `python3 scripts/tts.py drafts/<id>` makes `audio/*.wav` and `timing.json`.

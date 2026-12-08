@@ -1,5 +1,5 @@
 # SESSION HANDOFF
-- **Status**: Waiting for user review of test Short 001
+- **Status**: Waiting for the user voice recording of test Short 001
 - **Updated**: 2026-12-08
 
 ## 1. Goal & Constraints
@@ -17,4 +17,5 @@
 - Environment: "my-claude (YouTube production)" allows speech.platform.bing.com and huggingface.co.
 
 ## 5. Next Action
+- When the recording arrives: process_voice.py, then re-render test Short 001.
 - Get user feedback on the Short and the identity. Get a YouTube Data API key for the 20-channel analysis.
