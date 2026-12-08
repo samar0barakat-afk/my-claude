@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/*.mp4)", "Read(**/*.mov)", "Read(**/*.wav)", "Read(**/*.mp3)", "Read(**/*.zip)",
+      "Read(**/*.parquet)", "Read(**/*.safetensors)", "Read(**/*.ckpt)",
+      "Read(**/node_modules/**)", "Read(**/.venv/**)", "Read(**/__pycache__/**)"
+    ]
+  }
+}
