@@ -47,7 +47,7 @@ const sfx={step:()=>tone(1250,.045,'triangle',.05),card:()=>noise(.1,.35,3200),o
 
 // ================= api =================
 async function api(body){
-  const r=await fetch(SB_URL+'/functions/v1/game',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(body)});
+  const r=await fetch(SB_URL+'/functions/v1/'+(window.GAME_FN||'game'),{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({error:'السيرفر مردّش، جرّب تاني.'}));
   if(!r.ok||d.error)throw new Error(d.error||'حصلت مشكلة.');
   return d;}
