@@ -1,0 +1,74 @@
+/* ---------- Jackaroo table, professional pass ----------
+   Players sit around the board like a real table: partner above it, the two opponents in the board's
+   top corners, you in its bottom corner. Larger cards, one clear status line, round brass buttons. */
+#game{--brass:#e0a54a;--brass2:#8a5a22;--plate:rgba(18,10,5,.82);padding-bottom:6px}
+
+/* top bar */
+#game .bar{gap:6px;margin-bottom:4px;padding:2px 0}
+#game .bar .ib{width:40px;height:40px;border-radius:50%;font-size:18px;background:radial-gradient(circle at 35% 30%,#3a2412,#1a0e06);box-shadow:inset 0 0 0 1.5px rgba(224,165,74,.55),0 3px 8px rgba(0,0,0,.45)}
+#game .bar .ib:active{transform:scale(.94)}
+#game .bar .ib.voice{display:grid;min-width:0;width:40px;padding:0}
+#game .bar .ib.voice i{font-style:normal}
+#game .bar .room{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:#f3dcb4;font-weight:700;letter-spacing:.5px}
+#game .bar .room bdi{direction:ltr;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(224,165,74,.35)}
+
+/* seats around the board */
+#game .toprow{align-items:start;margin-bottom:-62px;position:relative;z-index:3;pointer-events:none}
+#game .toprow .av{pointer-events:auto}
+#game .toprow #av1,#game .toprow #av3{margin-top:62px}
+#game .toprow #av2{margin-bottom:62px}
+#game .av{padding:0}
+#game .av .ring{width:58px;height:58px}
+#game .av .face{inset:5px;box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 0 0 2px #1a0e06,0 0 0 3.5px var(--brass),0 4px 10px rgba(0,0,0,.55)}
+#game .av.turn .ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent) 40%,transparent 70%);animation:glow 1.2s ease-in-out infinite;z-index:-1}
+@keyframes glow{50%{opacity:.35;transform:scale(1.12)}}
+#game .av.turn .face{animation:none}
+#game .av b{margin-top:5px;padding:2px 10px;border-radius:99px;background:var(--plate);box-shadow:inset 0 0 0 1px rgba(224,165,74,.3);font-size:12.5px;color:#fff3df;max-width:112px}
+#game .av.turn b{color:#1d1000;background:linear-gradient(180deg,#ffd97a,#e0a54a);box-shadow:none}
+#game .av small{margin-top:2px;font-size:10.5px;color:#d9c3a0;text-shadow:0 1px 2px #000}
+#game .av .cnt{bottom:-3px;left:-6px;min-width:22px;height:26px;border-radius:5px;line-height:26px;font-size:12px;color:#fff;
+  background:repeating-linear-gradient(45deg,#8e1b2a 0 3px,#a5243a 3px 6px);box-shadow:0 0 0 1.5px #fff,0 2px 5px rgba(0,0,0,.5)}
+#game .av .cnt::before{content:none}
+#game .av .tag{top:-4px;right:-8px;font-size:15px;filter:drop-shadow(0 1px 2px #000)}
+
+/* board */
+#game .boardwrap{z-index:1}
+#game .boardwrap svg{filter:drop-shadow(0 0 30px rgba(224,165,74,.18)) drop-shadow(0 18px 26px rgba(0,0,0,.75))}
+
+/* me: avatar in the board's bottom corner, status line under the board */
+#game .mine{position:relative;z-index:3;margin-top:-64px;align-items:flex-end;gap:8px}
+#game .mine .av{width:72px}
+#game .status{margin-top:64px;min-height:46px;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-radius:14px;font-size:14px;line-height:1.4;text-align:center;
+  background:var(--plate);border:1px solid rgba(224,165,74,.22);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#game .status b{color:#ffd97a}
+#game .status.me{background:linear-gradient(180deg,rgba(255,201,77,.3),rgba(120,70,10,.35));border-color:rgba(255,201,77,.75);box-shadow:0 0 0 3px rgba(255,201,77,.12),0 6px 16px rgba(0,0,0,.35)}
+
+/* move choices */
+#game .opts{gap:8px;margin-top:10px}
+#game .opts button{min-height:44px;padding:6px 18px;border-radius:99px;background:linear-gradient(180deg,#fff8ea,#f0dfbd);color:#3a2408;box-shadow:0 3px 0 #9c7434,0 6px 12px rgba(0,0,0,.3)}
+#game .opts button.cancel{background:transparent;color:#f3dcb4;box-shadow:inset 0 0 0 1.5px rgba(224,165,74,.45)}
+
+/* hand */
+#game .hand{min-height:168px;padding-top:26px;margin-top:4px}
+#game .hc{width:clamp(70px,21vw,98px);margin:0 -4px}
+#game .hc .card{font-size:clamp(12px,3.6vw,17px);box-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 18px rgba(0,0,0,.45)}
+#game .hc.live:not(.dead) .card{box-shadow:0 0 0 2px rgba(255,217,122,.55),0 10px 18px rgba(0,0,0,.45)}
+#game .hc em{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.45);color:#f3dcb4;font-size:11px}
+#game .hc.sel em{background:#ffd97a;color:#2b1800}
+#game .hc.dead{filter:grayscale(.75) brightness(.6)}
+
+/* emoji reactions: one slim scrolling strip */
+#game .react{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:6px;padding:2px;gap:6px}
+#game .react::-webkit-scrollbar{display:none}
+#game .react button{flex:none;width:40px;height:40px;max-width:none;border-radius:50%;font-size:19px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(224,165,74,.2)}
+
+/* playing cards */
+.card{background:linear-gradient(165deg,#ffffff 0%,#fbf6ea 55%,#efe4cc 100%);border:1px solid #cdbf9f;font-family:"Georgia","Times New Roman",serif}
+.card::after{content:"";position:absolute;inset:3.5%;border-radius:8%/6%;border:1px solid rgba(0,0,0,.07);pointer-events:none}
+.card .ci{font-weight:800}
+.card .cc{font-size:2.9em;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.card.face .cc{inset:17% 15%;border:none;border-radius:8px;font-family:Lalezar,Georgia,serif;font-weight:400;font-size:2.3em;color:#fff;
+  background:linear-gradient(160deg,#2a2a2a,#0d0d0d);box-shadow:inset 0 0 0 2px #e0a54a,inset 0 0 0 4px #111}
+.card.face.red .cc{background:linear-gradient(160deg,#c8102e,#7c0718)}
+.card.face .cc small{color:#ffd97a}
+.card.ace .cc{font-size:3.8em}

@@ -94,6 +94,7 @@ $('friendsBody').addEventListener('click',async e=>{const b=e.target.closest('[d
 let dmWith=null,dmTimer=null;
 async function openDM(u){dmWith=u;$('dmMsgs').innerHTML='<p class="loading">بيحمّل...</p>';A.sheet('dmSheet',true);await loadDM(true);
   clearInterval(dmTimer);dmTimer=setInterval(()=>{if($('dmSheet').classList.contains('hide')){clearInterval(dmTimer);dmWith=null;friends();ping();}else loadDM();},4000);}
+window.reloadDM=()=>{if(dmWith)loadDM(true);};
 async function loadDM(first){
   try{const d=await M({action:'dm_list',username:dmWith}),f=d.friend,box=$('dmMsgs'),atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-30;
     $('dmHead').innerHTML=`<span class="mini-av" data-fr="${esc(f.frame)}">${face(f)}${f.online?'<i class="dot"></i>':''}</span><div><b>${esc(f.name)}</b><small>${f.online?'أونلاين':'مش أونلاين'}</small></div>`;

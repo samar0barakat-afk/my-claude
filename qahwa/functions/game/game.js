@@ -151,7 +151,7 @@ export function gen(st, pl, card, mode = "classic") {
         if (!s1) continue;
         for (let j = 0; j < 4; j++) if (j !== i) add([pk, "o" + a, "p" + o + "_" + j], fwd(s1, o, j, 7 - a, cx));
       }
-    } else if (r === 13) { if (cx) add([pk], fwdKill(base, o, i, 13)); } // classic King only brings a marble out
+    } else if (r === 13) add([pk], fwdKill(base, o, i, 13)); // King: out, or 13 sending home every marble it passes or lands on
     else add([pk], fwd(base, o, i, r, cx));
   }
   return M;

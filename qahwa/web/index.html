@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/domino.css">
 <link rel="stylesheet" href="/cards.css">
 <link rel="stylesheet" href="/hub.css">
+<link rel="stylesheet" href="/table.css">
 </head>
 <body>
 <div class="wrap">
@@ -138,9 +139,9 @@
       <button class="ib" id="chatBtn" aria-label="الشات">💬<span class="dotn hide" id="unread"></span></button>
     </div>
     <div class="toprow">
-      <div class="av" id="av1"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
-      <div class="av" id="av2"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
       <div class="av" id="av3"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
+      <div class="av" id="av2"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
+      <div class="av" id="av1"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
     </div>
     <div class="boardwrap" id="boardwrap">
       <svg id="svg" viewBox="0 0 400 400" aria-label="ترابيزة القهوة"></svg>
@@ -210,7 +211,7 @@
   <ul>
     <li>إنت وشريكك (اللي قدامك فوق) فريق. أول فريق يدخّل حجارته الـ٨ في منطقة الأمان يكسب.</li>
     <li>كل لاعب بياخد ٤ ورقات كل جولة، وبيلعب ورقة واحدة في دوره.</li>
-    <li><b>A</b>: تطلّع حجر من البيت، أو تتحرك ١ أو ١١. <b>K</b>: تطلّع حجر من البيت بس.</li>
+    <li><b>A</b>: تطلّع حجر من البيت، أو تتحرك ١ أو ١١. <b>K</b>: تطلّع حجر، أو تمشي ١٣ وتموّت كل حجر تعدّي عليه أو تقف عليه.</li>
     <li><b>Q</b>: ١٢ خطوة. <b>J</b>: تبدّل حجر من حجارتك مع حجر خصم (مش شريكك).</li>
     <li><b>7</b>: تمشي ٧ بحجر واحد، أو تقسمها على حجرين.</li>
     <li><b>4</b>: ترجع ٤ لورا. لو رجعت من القاعدة، هتبقى قريب جدًا من الأمان.</li>
@@ -223,7 +224,6 @@
   </ul>
   <h3 style="font-size:22px;margin-top:14px">الكومبلكس: نفس القوانين ومعاها</h3>
   <ul>
-    <li><b>K</b>: تطلّع حجر، أو تمشي ١٣ وتموّت كل حجر تعدّي عليه.</li>
     <li><b>Q</b> أحمر ♥♦: ١٢ خطوة. <b>Q</b> أسود ♠♣: تحرق ورقة من ورق اللاعب اللي بعدك.</li>
     <li><b>J</b> أحمر: ١١ خطوة. <b>J</b> أسود: تبديل.</li>
     <li><b>10</b>: ١٠ خطوات، أو تقفل دور اللاعب اللي بعدك (بتتحرق منه ورقة).</li>

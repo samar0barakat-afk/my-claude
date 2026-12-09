@@ -13,7 +13,7 @@ const SPEEDS=[['fast','سريع',15,380,70],['normal','عادي',30,650,110],['s
 const MODES=[['classic','عادي','القوانين الأساسية'],['complex','كومبلكس','الـK بيموّت، والـ4 والـ5 لأي حجر']];
 const hint=(c,mode)=>{const red=c.s==='♥'||c.s==='♦';
   if(mode==='complex'){if(c.r===13)return'خروج · 13💥';if(c.r===12)return red?'12':'حرق للي بعدك';if(c.r===11)return red?'11':'تبديل';if(c.r===10)return'10 · قفل دور';if(c.r===5)return'أي حجر 5';}
-  return{1:'خروج·1·11',13:'خروج',12:'12',11:'تبديل',7:'تقسيم 7',4:'رجوع 4'}[c.r]||String(c.r);};
+  return{1:'خروج·1·11',13:'خروج·13',12:'12',11:'تبديل',7:'تقسيم 7',4:'رجوع 4'}[c.r]||String(c.r);};
 const mode=()=>room?.mode||'classic';
 const face=s=>s?.photo?`<img src="${esc(s.photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:esc(s?.avatar||'🙂');
 const $=id=>document.getElementById(id);
@@ -299,16 +299,17 @@ $('muteBtn').onclick=()=>{muted=!muted;LS.set('jk_mute',muted);renderMute();};
 
 // ================= board =================
 // Round table: the 76 holes sit on one circle; cell 9 (seat 0's start) is at the bottom.
-const R0=166,ang=c=>(90-(c-9)*360/N)*Math.PI/180,polar=(a,r)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+// Cells run clockwise on screen, so play goes bottom → left → top → right, like a real Jackaroo table.
+const R0=166,ang=c=>(90+(c-9)*360/N)*Math.PI/180,polar=(a,r)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
 const cellXY=c=>polar(ang(c),R0);
 const safeXY=(o,k)=>polar(ang((START(o)-1+N)%N),R0-k*19);
-const homeXY=(o,i)=>{const a=ang(START(o))-0.3,rc=112+((i>>1)*18-9),l=(i&1)*18-9;const[x,y]=polar(a,rc);return[x-Math.sin(a)*l,y+Math.cos(a)*l];};
+const homeXY=(o,i)=>{const a=ang(START(o))+0.3,rc=112+((i>>1)*18-9),l=(i&1)*18-9;const[x,y]=polar(a,rc);return[x-Math.sin(a)*l,y+Math.cos(a)*l];};
 const pieceXY=(o,i,pr)=>pr<0?homeXY(o,i):pr>=76?safeXY(o,pr-75):cellXY(abs(o,pr));
 // Cafe table: a round walnut top in a brass tray rim. The track is carved into the wood,
 // each home is a coffee saucer, and a cup of Turkish coffee sits in the middle.
 const hole=(x,y,r=6.6)=>`<circle cx="${x}" cy="${y+.9}" r="${r+.7}" fill="rgba(255,222,165,.14)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hole)"/>`;
 function buildBoard(){
-  rot=90*me.seat;if(builtRot===rot)return;builtRot=rot;
+  rot=-90*me.seat;if(builtRot===rot)return;builtRot=rot;
   let h=`<defs>
   <radialGradient id="brass" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f6d58a"/><stop offset=".45" stop-color="#b98234"/><stop offset=".8" stop-color="#6e4518"/><stop offset="1" stop-color="#3b2410"/></radialGradient>
   <radialGradient id="wood" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#8f5a32"/><stop offset=".55" stop-color="#623819"/><stop offset="1" stop-color="#2e180a"/></radialGradient>
@@ -332,7 +333,7 @@ function buildBoard(){
     h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(20,8,2,.45)" stroke-width="19" stroke-linecap="round"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${COLORS[o]}" stroke-opacity=".45" stroke-width="15" stroke-linecap="round"/>`;
     const hs=[0,1,2,3].map(i=>homeXY(o,i)),cx=hs.reduce((s,p)=>s+p[0],0)/4,cy=hs.reduce((s,p)=>s+p[1],0)/4;
     h+=`<circle cx="${cx}" cy="${cy}" r="27" fill="url(#saucer)" filter="url(#soft)"/><circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="${COLORS[o]}" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="21" fill="none" stroke="#c9973f" stroke-opacity=".6" stroke-width=".8"/>`;
-    const bp=cellXY(START(o));h+=`<circle cx="${bp[0]}" cy="${bp[1]}" r="10.5" fill="none" stroke="${COLORS[o]}" stroke-width="2.6"/>`;
+    const bp=cellXY(START(o));h+=`<circle cx="${bp[0]}" cy="${bp[1]}" r="11.5" fill="${COLORS[o]}" fill-opacity=".28" stroke="${COLORS[o]}" stroke-width="2.6"/><circle cx="${bp[0]}" cy="${bp[1]}" r="14.5" fill="none" stroke="${COLORS[o]}" stroke-opacity=".35" stroke-width="1"/>`;
     // small triangle inside the ring showing the direction of travel
     const n0=cellXY((START(o)+2)%N),n1=cellXY((START(o)+3)%N),d=Math.hypot(n1[0]-n0[0],n1[1]-n0[1]),ux=(n1[0]-n0[0])/d,uy=(n1[1]-n0[1])/d,px=n0[0]+(200-n0[0])/R0*15,py=n0[1]+(200-n0[1])/R0*15;
     h+=`<path d="M${px+ux*6} ${py+uy*6} L${px-ux*4+uy*4.5} ${py-uy*4-ux*4.5} L${px-ux*4-uy*4.5} ${py-uy*4+ux*4.5}Z" fill="${COLORS[o]}" opacity=".9"/>`;
@@ -351,7 +352,7 @@ function buildBoard(){
   <text x="200" y="208" text-anchor="middle" font-family="Lalezar,Tajawal,sans-serif" font-size="22" fill="#f6dfb4">القهوة</text>
   <g transform="rotate(${rot} 200 200)">`;
   h+=`<g id="dests"></g><g id="marbles">`;
-  for(let o=0;o<4;o++)for(let i=0;i<4;i++)h+=`<g class="mb" id="m${o}${i}" data-o="${o}" data-i="${i}"><circle r="13" fill="transparent"/><circle class="sel" r="11" fill="none" stroke="#ffd34d" stroke-width="2.6"/><ellipse cx="1.2" cy="3.2" rx="7" ry="3.6" fill="rgba(0,0,0,.4)"/><circle r="7.7" fill="url(#g${o})"/><ellipse cx="-2.6" cy="-3" rx="2.8" ry="1.9" fill="#fff" opacity=".85"/><circle cx="2.6" cy="2.8" r="1.2" fill="#fff" opacity=".25"/></g>`;
+  for(let o=0;o<4;o++)for(let i=0;i<4;i++)h+=`<g class="mb" id="m${o}${i}" data-o="${o}" data-i="${i}"><circle r="13" fill="transparent"/><circle class="sel" r="11" fill="none" stroke="#ffd34d" stroke-width="2.6"/><ellipse cx="1.2" cy="3.2" rx="7" ry="3.6" fill="rgba(0,0,0,.4)"/><circle r="7.9" fill="url(#g${o})" stroke="${DARKS[o]}" stroke-width=".7"/><circle r="5.3" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.1"/><ellipse cx="-2.6" cy="-3" rx="2.8" ry="1.9" fill="#fff" opacity=".85"/><circle cx="2.6" cy="2.8" r="1.2" fill="#fff" opacity=".25"/></g>`;
   h+=`</g><g id="fx"></g></g>`;
   $('svg').innerHTML=h;}
 const $m=(o,i)=>$('m'+o+i);
@@ -397,7 +398,7 @@ function addPile(last,fly){
   if(last.burn)card.style.filter='grayscale(.7) brightness(.75)';
   card.style.boxShadow=`0 0 0 2px ${COLORS[last.pl]},0 6px 14px rgba(0,0,0,.4)`;
   pile.appendChild(card);while(pile.children.length>4)pile.firstChild.remove();
-  if(fly){const rel=(last.pl-me.seat+4)%4,v=[[0,1],[1,0],[0,-1],[-1,0]][rel],dist=$('boardwrap').clientWidth*.6;
+  if(fly){const rel=(last.pl-me.seat+4)%4,v=[[0,1],[-1,0],[0,-1],[1,0]][rel],dist=$('boardwrap').clientWidth*.6;
     card.animate([{transform:`translate(${v[0]*dist}px,${v[1]*dist}px) rotate(${tilt*4}deg) scale(.7)`,opacity:.4},{transform:`rotate(${tilt}deg)`,opacity:1}],{duration:spd()[3]*.8,easing:'cubic-bezier(.2,.8,.3,1)'});
     last.burn?sfx.burn():sfx.card();}}
 function flyCard(last){addPile(last,true);}

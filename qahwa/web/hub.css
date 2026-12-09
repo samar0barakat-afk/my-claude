@@ -67,3 +67,6 @@
 .callbox small{color:var(--mut)}
 .callbox .row{display:flex;gap:8px;width:100%}
 .callbox .btn{flex:1}
+.msg.sending{display:flex;align-items:center;gap:8px;opacity:.85;font-size:14px}
+.msg.sending .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#ffd97a;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}

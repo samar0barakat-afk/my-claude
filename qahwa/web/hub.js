@@ -16,14 +16,25 @@ let mine=null,seen=new Set(LSget('jk_seen',[]));
 
 // ---------- uploads ----------
 // Photos are shrunk to 1280px JPEG; videos and voice notes go as they are (25MB max).
-async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
-  const k=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85));}finally{URL.revokeObjectURL(url);}}
+// Some phones hand over photos with no type, or in HEIC; decode with createImageBitmap first, then <img>.
+const typeOf=f=>f.type||({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',heif:'image/heif',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm',m4v:'video/mp4','3gp':'video/mp4'}[(f.name.split('.').pop()||'').toLowerCase()]||'');
+async function decode(file){
+  if(window.createImageBitmap){try{return await createImageBitmap(file);}catch{}}
+  const url=URL.createObjectURL(file);
+  try{return await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('decode'));i.src=url;});}finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}}
+async function shrink(file){
+  let img;try{img=await decode(file);}
+  catch{throw new Error(/heic|heif/i.test(typeOf(file))?'الصورة دي بصيغة HEIC والموبايل ده مش بيفتحها. خدي لها سكرين شوت وابعتيه، أو من إعدادات الكاميرا اختاري «الأكثر توافقًا».':'مقدرناش نفتح الصورة دي، جرّب صورة تانية.');}
+  const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close?.();
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!blob)throw new Error('مقدرناش نجهّز الصورة، جرّب صورة تانية.');return blob;}
 const vidLen=file=>new Promise(res=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);res(v.duration||0);};v.onerror=()=>res(0);v.src=URL.createObjectURL(file);});
 async function prepare(file,maxSec){
-  if(file.type.startsWith('image/'))return{blob:await shrink(file),mime:'image/jpeg',dur:0};
-  if(file.type.startsWith('video/')){const d=await vidLen(file);if(d>maxSec+0.5)throw new Error(`الفيديو لازم يبقى ${maxSec} ثانية أو أقل.`);
-    if(file.size>25e6)throw new Error('الفيديو كبير أوي (أقصى حاجة ٢٥ ميجا).');return{blob:file,mime:file.type==='video/quicktime'?'video/quicktime':file.type.includes('webm')?'video/webm':'video/mp4',dur:d};}
+  const type=typeOf(file);
+  if(type.startsWith('image/'))return{blob:await shrink(file),mime:'image/jpeg',dur:0};
+  if(type.startsWith('video/')){const d=await vidLen(file);if(d>maxSec+0.5)throw new Error(`الفيديو لازم يبقى ${maxSec} ثانية أو أقل.`);
+    if(file.size>25e6)throw new Error('الفيديو كبير أوي (أقصى حاجة ٢٥ ميجا).');return{blob:file,mime:type==='video/quicktime'?'video/quicktime':type.includes('webm')?'video/webm':'video/mp4',dur:d};}
+  if(!type){try{return{blob:await shrink(file),mime:'image/jpeg',dur:0};}catch{}}
   throw new Error('اختار صورة أو فيديو.');}
 async function upload(purpose,blob,mime){
   const u=await S({action:'upload',purpose,mime});
@@ -156,8 +167,10 @@ form.insertAdjacentHTML('afterend',`<div class="recbar hide" id="recBar"><span c
 const mediaIn=document.createElement('input');mediaIn.type='file';mediaIn.accept='image/*,video/*';mediaIn.hidden=true;document.body.appendChild(mediaIn);
 $('dmAttach').onclick=()=>{mediaIn.value='';mediaIn.click();};
 mediaIn.onchange=async()=>{const f=mediaIn.files[0];if(!f||!dmUser)return;
-  try{toast('بيترفع...');const p=await prepare(f,60);const u=await upload('dm',p.blob,p.mime);await S({action:'dm_media',username:dmUser,path:u.path,kind:u.kind,dur:p.dur});toast('✓ اتبعت');}
-  catch(err){toast(err.message);}};
+  const box=$('dmMsgs'),ph=document.createElement('div');ph.className='msg me media sending';ph.innerHTML='<span class="spin"></span> بيترفع...';
+  box.querySelector('.empty')?.remove();box.appendChild(ph);box.scrollTop=1e6;
+  try{const p=await prepare(f,60);const u=await upload('dm',p.blob,p.mime);await S({action:'dm_media',username:dmUser,path:u.path,kind:u.kind,dur:p.dur});ph.remove();window.reloadDM?.();}
+  catch(err){ph.remove();toast(err?.message||'حصلت مشكلة في الرفع، جرّب تاني.');}};
 let rec=null,recChunks=[],recStart=0,recTimer=null,recSend=false;
 $('dmMic').onclick=async()=>{
   if(!window.MediaRecorder){toast('الموبايل ده مش بيدعم تسجيل الفويس من المتصفح.');return;}
@@ -167,7 +180,7 @@ $('dmMic').onclick=async()=>{
     rec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};
     rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(recTimer);$('recBar').classList.add('hide');form.classList.remove('hide');
       if(!recSend||!dmUser)return;const mime=(rec.mimeType||'audio/webm').split(';')[0],dur=(Date.now()-recStart)/1000;
-      try{const u=await upload('dm',new Blob(recChunks,{type:mime}),mime);await S({action:'dm_media',username:dmUser,path:u.path,kind:'voice',dur});toast('✓ الفويس اتبعت');}catch(err){toast(err.message);}};
+      try{const u=await upload('dm',new Blob(recChunks,{type:mime}),mime);await S({action:'dm_media',username:dmUser,path:u.path,kind:'voice',dur});window.reloadDM?.();}catch(err){toast(err?.message||'حصلت مشكلة في الرفع، جرّب تاني.');}};
     rec.start();recStart=Date.now();form.classList.add('hide');$('recBar').classList.remove('hide');
     recTimer=setInterval(()=>{const s=Math.floor((Date.now()-recStart)/1000);$('recT').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s>=60){recSend=true;rec.stop();}},250);}
   catch{toast('محتاجين إذن المايك عشان نسجّل.');}};
