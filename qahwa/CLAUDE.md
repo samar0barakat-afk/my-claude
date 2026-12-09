@@ -52,7 +52,11 @@ The app is a mobile-first PWA in Arabic (RTL), "قهوة بلدي" look: brass, 
 - Playwright UI runs: t21 (helper `page()`), t24/t25 (domino), t28–t30 (cards), t32 (social, incl. a real 2-page call).
 
 ## Open items
-- Jackaroo "hangs" and "stones move wrong": Samar hasn't sent details yet. Ask for a screenshot and the moment it happens.
+- Jackaroo update waiting for Samar's OK (commit 12a3266): King moves 13 and kills in classic too (her choice), board runs
+  clockwise, new `web/table.css`, chat photo fixes. Live site and live `game` function are unchanged.
+  - Test server: Supabase function `game-test` imports `functions/game/index.ts` from GitHub at a pinned commit.
+  - Test site: a Vercel preview whose index.html loads `web/` from jsDelivr at that commit and sets `window.GAME_FN='game-test'`.
+  - To go live: deploy `functions/game` as `game`, deploy `web/` as a preview, then point both aliases at it.
 - Store packaging (Google Play $25, Apple $99/yr) waits for her developer accounts. Push notifications (calls while the
   app is closed) need that or web push.
 - TURN server for calls on strict mobile networks.
