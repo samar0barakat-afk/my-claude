@@ -1,0 +1,23 @@
+/* ---------- theme: the cafe (warm wood, brass, coffee) ---------- */
+:root{--felt:#2a170b;--felt2:#0c0704;--panel:rgba(34,20,10,.72);--line:rgba(255,230,190,.12);--neon:#e0a54a;--mut:#d6c2a6}
+html{background:#0c0704}
+body{background:radial-gradient(110% 60% at 50% -8%,#5a3418 0%,#26140a 38%,#0c0704 78%) fixed}
+body::before{opacity:.5;background-image:radial-gradient(rgba(255,220,160,.06) 1.2px,transparent 1.2px),radial-gradient(rgba(255,220,160,.04) 1.2px,transparent 1.2px);background-size:22px 22px;background-position:0 0,11px 11px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.6) 100%)}
+.hero h1{color:#fff3df;text-shadow:0 0 18px rgba(224,165,74,.55),0 3px 0 rgba(0,0,0,.5)}
+.hero p{color:#e3c79c}
+.btn.alt{background:linear-gradient(180deg,#b5713a,#7a4218);box-shadow:0 4px 0 #4a260b,0 8px 22px rgba(224,165,74,.3)}
+.panel,.status{border-color:rgba(224,165,74,.18)}
+.sheet{background:#1c110a;border-color:rgba(224,165,74,.25)}
+.boardwrap svg{filter:drop-shadow(0 0 26px rgba(224,165,74,.22)) drop-shadow(0 16px 24px rgba(0,0,0,.7))}
+#game{position:relative;isolation:isolate}
+#game::before{content:"";position:absolute;left:0;right:0;top:60px;height:70%;pointer-events:none;z-index:-1;background:radial-gradient(50% 50% at 50% 45%,rgba(224,165,74,.14),transparent 70%)}
+.ib{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(224,165,74,.2)}
+.av .trk{stroke:rgba(255,255,255,.08)}
+.av .face img,.avbtn img,.seat .f img,.lb .f img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av .face{overflow:hidden}
+.lb .f{width:34px;height:34px;display:grid;place-items:center;flex:none}
+.photorow{display:flex;gap:8px;margin-top:10px}
+.photorow .btn{min-height:44px;font-size:15px;cursor:pointer}
+.modetag{background:rgba(224,165,74,.2);color:#f0c27a}
+.win .box{background:linear-gradient(180deg,#3a2210,#120a05);border-color:var(--neon);box-shadow:0 0 40px rgba(224,165,74,.35),0 20px 50px rgba(0,0,0,.6)}

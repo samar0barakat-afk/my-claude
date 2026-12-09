@@ -1,0 +1,32 @@
+{
+ "id": "/",
+ "name": "القهوة",
+ "short_name": "القهوة",
+ "description": "القهوة: العب جاكارو أونلاين مع صحابك ومع لاعيبة من كل حتة",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0c0704",
+ "theme_color": "#1d1008",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-256.png",
+   "sizes": "256x256",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

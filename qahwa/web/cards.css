@@ -1,0 +1,66 @@
+/* card tables: trix, tarneeb, basra, hand */
+.gamepick{grid-template-columns:repeat(4,1fr)}
+.gamepick button{font-size:16px;min-height:44px}
+.cdscore{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.05);margin:4px 0 6px;font-size:13px}
+.cdscore b{font:400 20px Lalezar,Tajawal,sans-serif;margin-inline-start:3px}
+.cdscore .us b{color:var(--gold)}
+.cdscore .lim{font-size:11px;color:var(--mut)}
+.cdtitle{text-align:center;margin:2px 0 6px}
+.cdtitle b{display:block;font:400 19px Lalezar,Tajawal,sans-serif;color:#f6dfb4}
+.cdtitle small{display:block;color:var(--mut);font-size:12px}
+.cdtable{display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-rows:auto 168px;gap:6px;direction:ltr;padding:8px;border-radius:22px;
+  background:radial-gradient(circle at 50% 45%,#2f6b46,#1d4a30 70%,#0f2a1b);box-shadow:inset 0 0 0 6px #5e3519,inset 0 0 0 8px rgba(201,151,63,.5),0 14px 24px rgba(0,0,0,.5)}
+.cdtable .r2{grid-column:2;grid-row:1}
+.cdtable .r3{grid-column:1;grid-row:2;align-self:center}
+.cdtable .r1{grid-column:3;grid-row:2;align-self:center}
+.cdmid{grid-column:2;grid-row:2;position:relative}
+.cdp{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 3px 8px;border-radius:14px;background:rgba(0,0,0,.25);text-align:center;direction:rtl;min-width:0}
+.cdp b{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cdp small{font-size:10.5px;color:#d9cdb8}
+.cdp .mini-av{width:36px;height:36px}
+.cdp.turn{box-shadow:inset 0 0 0 2px var(--neon),0 0 14px var(--glow)}
+.cdp.mate{box-shadow:inset 0 0 0 1.5px rgba(255,211,77,.4)}
+.cdp.turn.mate{box-shadow:inset 0 0 0 2px var(--neon),0 0 14px var(--glow)}
+.pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:56px;border-radius:7px;background:linear-gradient(#fffdf6,#efe3c8);color:#1d1d1d;
+  box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 1px #b49a6a;font-family:Tajawal,sans-serif;line-height:1;direction:ltr}
+.pc b{font-size:17px;font-weight:800}
+.pc i{font-style:normal;font-size:19px}
+.pc.red{color:#c0262d}
+.pc.joker i{font-size:26px}
+.pc.sm{width:28px;height:39px;border-radius:5px}
+.pc.sm b{font-size:12px}.pc.sm i{font-size:13px}
+.pc.back{background:repeating-linear-gradient(45deg,#7a2416 0 6px,#5a1a10 6px 12px);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 2px #e0a54a;color:#fff}
+.pc.back small{font-size:13px;font-weight:700}
+.pc.empty{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px dashed rgba(255,255,255,.3)}
+.tk{position:absolute;left:50%;top:50%;transition:transform .25s;animation:dmpop .3s ease-out}
+.tk.r0{transform:translate(-50%,-6%)}
+.tk.r2{transform:translate(-50%,-94%)}
+.tk.r1{transform:translate(8%,-50%)}
+.tk.r3{transform:translate(-108%,-50%)}
+.tk.won .pc{box-shadow:0 0 0 3px #ffd34d,0 4px 10px rgba(0,0,0,.5)}
+.cdpile{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px}
+.cdtrump{position:absolute;right:2px;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffdf6;color:#1d1d1d;font-size:20px;box-shadow:0 0 0 2px #ffd34d}
+.cdtrump.red{color:#c0262d}
+.cdrows{display:grid;gap:5px;margin:8px 0 2px;max-height:190px;overflow:auto;padding:6px;border-radius:14px;background:rgba(255,255,255,.04)}
+.cdrow{display:flex;align-items:center;gap:8px}
+.cdrow>b{min-width:44px;font-size:12px;color:var(--mut)}
+.cdrow span{display:flex;flex-wrap:wrap;gap:3px;direction:ltr}
+.cdrow em{font-size:12px;color:var(--mut)}
+.cdacts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.cdacts .btn{width:auto;padding:0 14px;min-height:42px;font-size:14px}
+.cdhand{display:flex;justify-content:center;margin:10px 0 4px;direction:ltr;padding-top:10px}
+.hc2{padding:0;border-radius:7px;transition:transform .15s}
+.hc2+.hc2{margin-left:calc(var(--ov,0px) * -1)}
+.hc2.live{transform:translateY(-8px)}
+.hc2.live .pc{box-shadow:0 0 8px #ffd34d,inset 0 0 0 1px #b49a6a}
+.hc2.sel{transform:translateY(-16px)}
+.hc2.dead .pc{filter:brightness(.6)}
+.cdtoast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:60;max-width:86vw;padding:14px 18px;border-radius:18px;background:rgba(30,16,8,.95);box-shadow:0 0 0 2px var(--neon),0 16px 40px rgba(0,0,0,.6);text-align:center;animation:dmpop .3s ease-out}
+.cdtoast b{display:block;font:400 22px Lalezar,Tajawal,sans-serif;color:#f6dfb4}
+.cdtoast small{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+#cards .status{margin-top:6px}
+#cards .twp.me{margin-top:4px}
+.cdfloor{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cdfloor div{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;direction:ltr;align-items:center}
+.cdfloor div>b{color:#f6dfb4;font-size:14px;width:14px}
+#cdMe{position:relative}

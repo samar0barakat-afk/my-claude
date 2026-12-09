@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1008">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="القهوة">
+<meta name="description" content="القهوة: العب جاكارو أونلاين مع صحابك">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>القهوة · جاكارو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/tawla.css">
+<link rel="stylesheet" href="/domino.css">
+<link rel="stylesheet" href="/cards.css">
+<link rel="stylesheet" href="/hub.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Home -->
+  <section id="home" class="page">
+    <div class="topbar">
+      <button class="me-chip" data-nav="profile"><span class="mini-av" id="topAv"></span><span><b id="topName"></b><small id="topLvl"></small></span></button>
+      <span class="coin-chip" id="topCoins"></span>
+    </div>
+    <div class="invites" id="inviteBox"></div>
+    <div class="hero small">
+      <h1>☕ القهوة</h1>
+      <p>جاكارو وطاولة ودومينو وورق مع صحابك. العب أونلاين أو ضد البوتات.</p>
+    </div>
+    <div class="panel" id="guestPanel">
+      <div class="profile">
+        <button class="avbtn" id="pAvatar" aria-label="غيّر الصورة"></button>
+        <div class="who">
+          <label for="name" class="hide">اسمك</label>
+          <input id="name" class="field" maxlength="16" autocomplete="nickname" placeholder="اكتب اسمك">
+          <small id="stats"></small>
+        </div>
+      </div>
+      <div class="avgrid hide" id="avGridG"></div>
+      <button class="btn ghost loginbtn" data-open-auth style="margin-top:10px">👤 ادخل أو اعمل حساب: عملات ومهام ومتجر وأصحاب</button>
+    </div>
+    <p class="label">نوع اللعب</p>
+    <div class="modes" id="modeHome"></div>
+    <div id="stakeWrap" class="hide"><p class="label">الرهان</p><div class="stakes" id="stakeHome"></div></div>
+    <div class="menu">
+      <button class="btn hot" id="quickBtn">⚡ العب أونلاين<small>مع لاعيبة من كل حتة</small></button>
+      <button class="btn ghost" id="botsBtn">🤖 العب ضد البوتات</button>
+      <button class="btn alt" id="createBtn">👥 اعمل أوضة لصحابك</button>
+      <div class="joinrow">
+        <input id="codeIn" class="field" maxlength="5" placeholder="الكود" aria-label="كود الأوضة" autocomplete="off">
+        <button class="btn ghost" id="joinBtn">ادخل</button>
+      </div>
+    </div>
+    <div class="err" id="homeErr"></div>
+    <div class="install hide" id="installHint">ثبّت اللعبة على موبايلك: من Safari اضغط زرار المشاركة <b>⬆︎</b> وبعدين <b>"إضافة إلى الشاشة الرئيسية"</b>.</div>
+    <div class="links"><button data-rules>إزاي ألعب؟</button><button id="lbBtn">🏆 الترتيب</button></div>
+  </section>
+
+  <!-- Missions -->
+  <section id="missions" class="page hide">
+    <h2 class="ptitle">🎯 المهام</h2>
+    <div id="missionsBody"></div>
+  </section>
+
+  <!-- Events: weekly league, daily cup, clubs -->
+  <section id="events" class="page hide">
+    <h2 class="ptitle">🏆 البطولات</h2>
+    <div class="seg" id="evSeg"><button data-ev="league" class="on">الدوري الأسبوعي</button><button data-ev="cup">بطولة اليوم</button><button data-ev="club">الكلوب</button></div>
+    <div id="eventsBody"></div>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop" class="page hide">
+    <h2 class="ptitle">🛍️ المتجر</h2>
+    <div id="shopBody"></div>
+  </section>
+
+  <!-- Friends -->
+  <section id="friends" class="page hide">
+    <h2 class="ptitle">👥 الأصحاب</h2>
+    <div id="friendsBody"></div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile" class="page hide">
+    <h2 class="ptitle">👤 حسابي</h2>
+    <div class="acct" id="acctBox"></div>
+    <div class="panel hide" id="avPanel">
+      <p class="label" style="margin-top:0">اختار صورة</p>
+      <div class="avgrid" id="avGrid"></div>
+      <div class="photorow hide" id="photoRow"><label class="btn alt" for="photoIn">📷 صورة من الموبايل</label><button class="btn ghost hide" id="photoDel">🗑 شيل الصورة</button><input type="file" id="photoIn" accept="image/*" hidden></div>
+    </div>
+    <div id="profileBody"></div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby" class="hide">
+    <div class="panel">
+      <p style="margin:0;text-align:center;color:var(--mut)" id="lobbyTitle">كود الأوضة</p>
+      <div class="code" id="lobbyCode"></div>
+      <div class="lobbybtns">
+        <button class="btn alt" id="shareBtn">📨 ابعت الدعوة</button>
+        <button class="btn ghost" id="copyBtn">📋 انسخ الكود</button>
+      </div>
+      <div class="stakeline hide" id="lobbyStake"></div>
+      <div class="teams" id="teams"></div>
+      <button class="btn ghost hide" id="inviteFriendsBtn" style="margin-top:10px">💌 ادعي أصحابك</button>
+      <p class="label cfg">نوع اللعب</p>
+      <div class="modes" id="modeLobby"></div>
+      <p class="label cfg">سرعة اللعب</p>
+      <div class="speed" id="speedLobby"></div>
+      <p class="label" id="lobbyNote"></p>
+      <button class="btn" id="startBtn">ابدأ اللعب</button>
+      <div class="err" id="lobbyErr"></div>
+    </div>
+    <div class="links"><button data-leave>اخرج من الأوضة</button></div>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="hide">
+    <div class="bar">
+      <button class="ib" data-leave aria-label="خروج">✕</button>
+      <button class="ib" data-rules aria-label="القوانين">؟</button>
+      <span class="room" id="gameCode"></span>
+      <button class="ib" id="speedBtn" aria-label="السرعة">⏱</button>
+      <button class="ib voice" id="voiceBtn" aria-label="شغّل الصوت"><i id="voiceIc">🎙️</i><span class="dotn hide" id="voiceN"></span></button>
+      <button class="ib" id="muteBtn" aria-label="الصوت">🔊</button>
+      <button class="ib" id="chatBtn" aria-label="الشات">💬<span class="dotn hide" id="unread"></span></button>
+    </div>
+    <div class="toprow">
+      <div class="av" id="av1"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
+      <div class="av" id="av2"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
+      <div class="av" id="av3"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
+    </div>
+    <div class="boardwrap" id="boardwrap">
+      <svg id="svg" viewBox="0 0 400 400" aria-label="ترابيزة القهوة"></svg>
+      <div class="pile" id="pile"></div>
+    </div>
+    <div class="away hide" id="away"><span>🤖 بوت بيلعب مكانك دلوقتي.</span><button class="btn" id="backBtn">ارجع للعب</button></div>
+    <div class="mine">
+      <div class="av r0" id="av0"><div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="tm" cx="32" cy="32" r="29"/></svg><div class="face"></div><span class="cnt"></span><span class="tag"></span></div><b></b><small></small><div class="bub"></div></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="hand" id="hand"></div>
+    <div class="react" id="react"></div>
+  </section>
+</div>
+
+<!-- sheets -->
+<div class="sheet-bg hide" id="chatSheet"><div class="sheet" role="dialog" aria-label="الشات">
+  <h3>الشات</h3>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="phrases"></div>
+  <form class="chatform" id="chatForm"><input class="field" id="chatIn" maxlength="120" placeholder="اكتب رسالة..." autocomplete="off"><button class="btn" type="submit">ابعت</button></form>
+</div></div>
+
+<div class="sheet-bg hide" id="authSheet"><div class="sheet" role="dialog" aria-label="الحساب">
+  <h3 id="authTitle">ادخل أو اعمل حساب</h3>
+  <div class="social" id="socialBox">
+    <button class="sbtn g hide" id="gBtn"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>متابعة بحساب Google</button>
+    <div class="sgrid"><button class="sbtn" id="mailBtn">📧 بالإيميل</button><button class="sbtn hide" id="phoneBtn">📱 برقم الموبايل</button></div>
+    <form class="otp hide" id="otpForm">
+      <label id="otpLabel">الإيميل<input class="field" id="otpTo" dir="ltr" autocomplete="email"></label>
+      <button class="btn alt" type="submit" id="otpSend">ابعت الكود</button>
+      <div class="hide" id="otpStep2">
+        <p class="note" id="otpNote"></p>
+        <input class="field code6" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••" dir="ltr">
+        <button class="btn" type="button" id="otpVerify">تأكيد</button>
+      </div>
+    </form>
+    <div class="err" id="socialErr"></div>
+  </div>
+  <div class="or" id="orLine"><span>أو باسم المستخدم وكلمة السر</span></div>
+  <div class="tabs" id="pwTabs"><button class="on" data-tab="login">دخول</button><button data-tab="register">حساب جديد</button></div>
+  <form id="authForm" class="authform">
+    <label>اسم المستخدم<input class="field" id="authUser" autocomplete="username" maxlength="16" dir="ltr" required></label>
+    <label>كلمة السر<input class="field" id="authPass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <label class="reg hide">الاسم اللي هيظهر للناس<input class="field" id="authName" maxlength="16"></label>
+    <button class="btn" type="submit" id="authBtn">ادخل</button>
+    <div class="err" id="authErr"></div>
+    <p class="note">الحساب بيحفظ عملاتك وانتصاراتك ويدخلك الترتيب. لو نسيت كلمة السر مش هنقدر نرجّعها، فاحفظها.</p>
+  </form>
+</div></div>
+
+<div class="sheet-bg hide" id="lbSheet"><div class="sheet" role="dialog" aria-label="الترتيب">
+  <h3>🏆 أحسن اللاعيبة</h3>
+  <ol class="lb" id="lbList"></ol>
+  <button class="btn ghost" data-close>تمام</button>
+</div></div>
+
+<div class="sheet-bg hide" id="speedSheet"><div class="sheet" role="dialog" aria-label="السرعة">
+  <h3>سرعة اللعب</h3>
+  <div class="speed" id="speedGame"></div>
+  <p id="speedNote" style="color:var(--mut);font-size:14px"></p>
+</div></div>
+
+<div class="sheet-bg hide" id="rulesSheet"><div class="sheet rules" role="dialog" aria-label="القوانين">
+  <h3>إزاي تلعب جاكارو</h3>
+  <ul>
+    <li>إنت وشريكك (اللي قدامك فوق) فريق. أول فريق يدخّل حجارته الـ٨ في منطقة الأمان يكسب.</li>
+    <li>كل لاعب بياخد ٤ ورقات كل جولة، وبيلعب ورقة واحدة في دوره.</li>
+    <li><b>A</b>: تطلّع حجر من البيت، أو تتحرك ١ أو ١١. <b>K</b>: تطلّع حجر من البيت بس.</li>
+    <li><b>Q</b>: ١٢ خطوة. <b>J</b>: تبدّل حجر من حجارتك مع حجر خصم (مش شريكك).</li>
+    <li><b>7</b>: تمشي ٧ بحجر واحد، أو تقسمها على حجرين.</li>
+    <li><b>4</b>: ترجع ٤ لورا. لو رجعت من القاعدة، هتبقى قريب جدًا من الأمان.</li>
+    <li>باقي الأرقام: تمشي عددها.</li>
+    <li>لو وقفت على حجر بيرجع بيته. الحجر اللي على قاعدته محمي ومحدش يعدّي من عليه ولا يقف عليه.</li>
+    <li>حجرين من نفس اللون ورا بعض بيعملوا حاجز: الحجر اللي قدّام محدش يعدّيه ولا يموّته ولا يبدّله.</li>
+    <li>لازم تدخل الأمان بالعدد المظبوط. لو مفيش حركة بتحرق ورقة.</li>
+    <li>لما حجارتك الأربعة يدخلوا، بتلعب بحجارة شريكك.</li>
+    <li>البوتات زباين القهوة: <b>حماده</b> 🦊 بيهاجم وبيحب يموّت، <b>موري</b> 🦉 و<b>ميمي</b> 🐰 حريصين وبيخططوا، <b>توتي</b> 🐥 لسه بيتعلم، و<b>سمسمه</b> 🐱 و<b>هزوره</b> 🎭 أصعبهم.</li>
+  </ul>
+  <h3 style="font-size:22px;margin-top:14px">الكومبلكس: نفس القوانين ومعاها</h3>
+  <ul>
+    <li><b>K</b>: تطلّع حجر، أو تمشي ١٣ وتموّت كل حجر تعدّي عليه.</li>
+    <li><b>Q</b> أحمر ♥♦: ١٢ خطوة. <b>Q</b> أسود ♠♣: تحرق ورقة من ورق اللاعب اللي بعدك.</li>
+    <li><b>J</b> أحمر: ١١ خطوة. <b>J</b> أسود: تبديل.</li>
+    <li><b>10</b>: ١٠ خطوات، أو تقفل دور اللاعب اللي بعدك (بتتحرق منه ورقة).</li>
+    <li><b>5</b>: تحرّك أي حجر على اللوح ٥ خطوات، حتى لو حجر الخصم أو شريكك.</li>
+    <li><b>4</b>: ترجّع أي حجر على اللوح ٤ خطوات لورا.</li>
+    <li>مينفعش حجر يعدّي من فوق حجر من نفس لونه. الـ<b>K</b> بس يقدر يكسر الحاجز.</li>
+  </ul>
+  <button class="btn ghost" data-close>تمام</button>
+</div></div>
+
+<div class="sheet-bg hide" id="confirmSheet"><div class="sheet confirm" role="dialog" aria-label="تأكيد">
+  <h3>تخرج من الأوضة؟</h3>
+  <p id="confirmText">بوت هيلعب مكانك، وتقدر ترجع من نفس الموبايل.</p>
+  <div class="row"><button class="btn" id="confirmYes">اخرج</button><button class="btn ghost" data-close>كمّل لعب</button></div>
+</div></div>
+
+<div class="sheet-bg hide" id="playerSheet"><div class="sheet" role="dialog" aria-label="اللاعب">
+  <div class="pcard" id="pcard"></div>
+  <div class="pacts" id="pacts"></div>
+  <div class="reasons hide" id="reasons"><p class="label">سبب البلاغ</p><div id="reasonBtns"></div></div>
+  <div class="err" id="playerErr"></div>
+  <button class="btn ghost" data-close>رجوع</button>
+</div></div>
+
+<div class="win hide" id="win"><div class="box">
+  <h2 id="winT"></h2>
+  <p id="winP"></p><p class="reward hide" id="winR"></p>
+  <button class="btn" id="again">جيم جديد</button>
+  <button class="btn ghost" data-leave-now>الصفحة الرئيسية</button>
+</div></div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-nav="home" class="on"><span>🏠</span>الرئيسية</button>
+  <button data-nav="missions"><span>🎯</span>المهام<i class="bdg hide" id="bdgMissions"></i></button>
+  <button data-nav="events"><span>🏆</span>البطولات<i class="bdg hide" id="bdgEvents"></i></button>
+  <button data-nav="shop"><span>🛍️</span>المتجر</button>
+  <button data-nav="friends"><span>👥</span>الأصحاب<i class="bdg hide" id="bdgFriends"></i></button>
+  <button data-nav="profile"><span>👤</span>حسابي</button>
+</nav>
+
+<div class="sheet-bg hide" id="dmSheet"><div class="sheet dm" role="dialog" aria-label="شات">
+  <div class="dmhead" id="dmHead"></div>
+  <div class="msgs" id="dmMsgs"></div>
+  <form class="chatform" id="dmForm"><input class="field" id="dmIn" maxlength="300" placeholder="اكتب رسالة..." autocomplete="off"><button class="btn" type="submit">ابعت</button></form>
+</div></div>
+
+<div class="sheet-bg hide" id="inviteSheet"><div class="sheet" role="dialog" aria-label="ادعي أصحابك">
+  <h3>💌 ادعي أصحابك</h3>
+  <div id="inviteList"></div>
+  <button class="btn ghost" data-close>تمام</button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="/game.js"></script>
+<script src="/app.js"></script>
+<script src="/pages.js"></script>
+<script src="/social.js"></script>
+<script src="/events.js"></script>
+<script src="/voice.js"></script>
+<script src="/tw.js"></script>
+<script src="/tawla-ui.js"></script>
+<script src="/dom.js"></script>
+<script src="/domino-ui.js"></script>
+<script src="/cards-ui.js"></script>
+<script src="/hub.js"></script>
+</body>
+</html>
