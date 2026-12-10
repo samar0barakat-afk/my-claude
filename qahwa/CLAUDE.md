@@ -56,7 +56,11 @@ The app is a mobile-first PWA in Arabic (RTL), "قهوة بلدي" look: brass, 
   clockwise, new `web/table.css`, chat photo fixes. Live site and live `game` function are unchanged.
   - Test server: Supabase function `game-test` imports `functions/game/index.ts` from GitHub at a pinned commit.
   - Test site: a Vercel preview whose index.html loads `web/` from jsDelivr at that commit and sets `window.GAME_FN='game-test'`.
-  - To go live: deploy `functions/game` as `game`, deploy `web/` as a preview, then point both aliases at it.
+- Jawaker-rules update for dominoes, Basra, Tarneeb, Trix and Hand (commit 947830e), also waiting for her OK.
+  Test servers `cards-test` and `domino-test` import the functions from GitHub at that commit; the test site sets
+  `window.CARDS_FN` / `window.DOMINO_FN`.
+  - To go live: deploy `functions/game`, `functions/cards`, `functions/domino` under their real names, deploy `web/` as
+    a preview, then point both aliases at it. Then delete the three `*-test` functions.
 - Store packaging (Google Play $25, Apple $99/yr) waits for her developer accounts. Push notifications (calls while the
   app is closed) need that or web push.
 - TURN server for calls on strict mobile networks.
