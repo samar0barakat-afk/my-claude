@@ -6,8 +6,8 @@ window.DM=(()=>{
 // A tile is [a, b] with a <= b. The line is a list of tiles turned so neighbours touch:
 // line[i][1] === line[i+1][0]. The open ends are line[0][0] (L) and the last tile's [1] (R).
 // A round ends when someone plays their last tile, or when nobody can play (a block, "قفلة").
-// The winning team scores all the pips left in everyone's hands. First team to 101 wins.
-const TARGET = 101;
+// The winning side scores the pips left in the losers' hands (Jawaker rules). First to 100 wins.
+const TARGET = 100;
 const tkey = (t) => t[0] + "-" + t[1];
 const team = (G, s) => (G.n === 4 ? s % 2 : s);
 const pips = (h) => h.reduce((s, t) => s + t[0] + t[1], 0);
@@ -75,8 +75,8 @@ function endRound(G, kind, who) {
   let win = null;
   if (kind === "out") win = team(G, who);
   else if (tp[0] !== tp[1]) win = tp[0] < tp[1] ? 0 : 1;
-  // the winners collect every pip still in anyone's hand (their own leftovers included, as in the cafe)
-  const pts = win == null ? 0 : tp[0] + tp[1];
+  // the winners collect the pips still in the losers' hands
+  const pts = win == null ? 0 : tp[1 - win];
   if (win != null) G.scores[win] += pts;
   // the next round is opened by whoever went out, or the winning team's player with the fewest pips
   let starter = who;

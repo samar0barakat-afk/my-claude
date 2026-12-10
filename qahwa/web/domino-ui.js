@@ -1,7 +1,7 @@
 {
 // Domino table: picked from the game picker on the home page, then its own page with the board.
 const A=window.APP,D=window.DM,$=id=>document.getElementById(id),esc=A.esc,face=A.face;
-const FN='https://igjqmkvhjvmbnpneuwnw.supabase.co/functions/v1/domino',KEY='sb_publishable_o8ElhqMlRUXer2Y9HToCUg_TFpf8qBl';
+const FN='https://igjqmkvhjvmbnpneuwnw.supabase.co/functions/v1/'+(window.DOMINO_FN||'domino'),KEY='sb_publishable_o8ElhqMlRUXer2Y9HToCUg_TFpf8qBl';
 const LSget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch{return d;}};
 const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -58,9 +58,9 @@ rules.innerHTML=`<div class="sheet rules" role="dialog" aria-label="قوانين
 <li>في الـ٢ لاعيبة: الـ١٤ الباقيين في البنك، ولو مالكش لعب بتسحب لحد ما يطلعلك.</li>
 <li>أول دور بيبدأ باللي معاه أكبر دبش (٦‑٦). بعد كده اللي كسب الدور هو اللي يفتح.</li>
 <li>بتحط حتة رقمها زي رقم طرف من الطرفين. لو مالكش لعب بتعدّي لوحدك.</li>
-<li>اللي يخلّص حتته الأول فريقه بياخد نقط كل الحتت اللي فاضلة في إيد الكل.</li>
-<li>لو اتقفلت ومحدش عارف يلعب، الفريق اللي نقطه أقل بياخد نقط الكل.</li>
-<li>أول فريق يوصل ١٠١ يكسب الماتش.</li></ul><button class="btn ghost" data-close>تمام</button></div>`;
+<li>اللي يخلّص حتته الأول فريقه بياخد نقط الحتت اللي فاضلة في إيد الفريق التاني.</li>
+<li>لو اتقفلت ومحدش عارف يلعب، الفريق اللي نقطه أقل بياخد نقط الفريق التاني.</li>
+<li>أول فريق يوصل ١٠٠ يكسب الماتش.</li></ul><button class="btn ghost" data-close>تمام</button></div>`;
 document.body.appendChild(rules);
 rules.addEventListener('click',e=>{if(e.target===rules||e.target.closest('[data-close]'))rules.classList.add('hide');});
 $('dmRules').onclick=()=>rules.classList.remove('hide');

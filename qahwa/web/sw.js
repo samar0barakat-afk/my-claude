@@ -1,5 +1,5 @@
 // Offline shell: always try the network first so updates land right away, fall back to the last copy.
-const CACHE = 'jk-v11';
+const CACHE = 'jk-v12';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

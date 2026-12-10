@@ -1,14 +1,15 @@
-// Hand (هاند), the Egyptian rummy: 4 players, two decks + 4 jokers, 14 cards each (the first player 15).
+// Hand (هاند), the Egyptian rummy: 4 players, two decks + 2 jokers (106 cards, as on Jawaker), 14 cards each (the first player 15).
 // A turn: draw from the deck or take the last thrown card (only if you meld it this turn), meld, then throw one.
 // The first time down needs 51 points. Once down you can lay new groups and add to anyone's groups.
 // Groups: 3-4 of a rank in different suits, or 3+ in a row of one suit (A-2-3 or Q-K-A), jokers fill gaps.
-// Throwing your last card ends the round. Others pay what is left in hand (100 if never down);
-// going out in one go without having been down ("هاند") doubles everything. 5 rounds, lowest total wins.
+// Throwing your last card ends the round: the winner gets -30, the others pay what is left in hand (Ace 11, joker 15;
+// 100 if never down). Going out in one turn without having been down and without adding to others' groups
+// ("هاند") doubles everything and gives the winner -60. 5 rounds, lowest total wins.
 import * as C from "./cards.js";
 export const ROUNDS = 5;
 export const seats = () => 4;
 export const teams = () => false;
-const pts = (c) => { if (C.joker(c)) return 25; const r = C.rank(c); return r === 14 ? 11 : r >= 10 ? 10 : r; };
+const pts = (c) => { if (C.joker(c)) return 15; const r = C.rank(c); return r === 14 ? 11 : r >= 10 ? 10 : r; };
 const rv = (r) => (r === 14 ? 11 : r === 1 ? 1 : r >= 10 ? 10 : r);
 
 // Is this a valid group? Returns {kind, value, order} with jokers placed, or null.
@@ -95,10 +96,10 @@ export function create() {
 }
 function newRound(G) {
   G.round++; G.dealer = (G.dealer + 1) % 4;
-  const d = C.shuffle(C.deck(2, 4));
+  const d = C.shuffle(C.deck(2, 2));
   G.hands = C.deal(4, 14, d); G.cur = (G.dealer + 1) % 4; G.hands[G.cur].push(d.pop()); C.sortHand(G.hands[G.cur]);
   G.deck = d; G.pile = []; G.melds = []; G.down = [false, false, false, false];
-  G.drawn = true; G.must = null; G.downTurn = false;
+  G.drawn = true; G.must = null; G.downTurn = false; G.addTurn = false;
   C.ev(G, { k: "deal", s: G.dealer });
 }
 const fits = (m, c) => analyze([...m.cards, c]);
@@ -145,6 +146,7 @@ export function act(G, s, id) {
   if (id.startsWith("add:")) {
     const [, c, i] = id.split(":"), m = G.melds[+i];
     m.cards = analyze([...m.cards, c]).order; h.splice(h.indexOf(c), 1);
+    if (m.s !== s) G.addTurn = true;
     if (G.must === c) G.must = null;
     C.ev(G, { k: "say", s, text: "زوّد " + C.nameOf(c) }); return;
   }
@@ -153,12 +155,12 @@ export function act(G, s, id) {
   h.splice(h.indexOf(c), 1); G.pile.push(c);
   C.ev(G, { k: "card", s, c });
   if (!h.length) return endRound(G, s);
-  G.cur = (s + 1) % 4; G.drawn = false; G.must = null; G.downTurn = false;
+  G.cur = (s + 1) % 4; G.drawn = false; G.must = null; G.downTurn = false; G.addTurn = false;
 }
 function endRound(G, w) {
-  const hand = w != null && G.downTurn; // went down for the first time and out in the same turn
+  const hand = w != null && G.downTurn && !G.addTurn; // down for the first time and out in the same turn, on own groups only
   const pay = [0, 0, 0, 0];
-  for (let s = 0; s < 4; s++) if (s !== w) pay[s] = (G.down[s] ? G.hands[s].reduce((a, c) => a + pts(c), 0) : 100) * (hand ? 2 : 1);
+  for (let s = 0; s < 4; s++) pay[s] = s === w ? (hand ? -60 : -30) : (G.down[s] ? G.hands[s].reduce((a, c) => a + pts(c), 0) : 100) * (hand ? 2 : 1);
   for (let s = 0; s < 4; s++) G.scores[s] += pay[s];
   G.result = { text: w == null ? "الكوتشينة خلصت" : `{s${w}} خلّص${hand ? " هاند! الحساب دبل" : ""}`, pay, scores: G.scores.slice() };
   C.ev(G, { k: "end", text: G.result.text });

@@ -7,7 +7,7 @@ function run(n:number,lv:string[]){const seats=Array.from({length:n},(_,i)=>({bo
     const tot=g.hands.flat().length+g.stock.length+g.line.length;ok(tot===28||g.ev.k==="end"||true,"count");
     for(let i=0;i+1<g.line.length;i++)ok(g.line[i][1]===g.line[i+1][0],"chain");
     if(g.ev.k==="end")rounds++;});
-  ok(G.over,"over");ok(G.scores[G.winner]>=101,"score");return {G,rounds};}
+  ok(G.over,"over");ok(G.scores[G.winner]>=100,"score");return {G,rounds};}
 let w=[0,0],R=0;
 for(let k=0;k<400;k++){const {G,rounds}=run(4,["hard","normal"]);w[G.winner]++;R+=rounds;}
 console.log("4p hard(team0) vs normal wins",w,"avg rounds",R/400);

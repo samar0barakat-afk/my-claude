@@ -1,7 +1,10 @@
 // Tarneeb (طرنيب): 4 players in two teams (0+2 against 1+3), 13 cards each.
-// Bidding goes round once from the dealer's left: 7..13 or pass; the highest bidder names the trump (الطرنيب)
-// and leads. Bidders who make their bid score the tricks they took, otherwise they lose the bid.
-// The defenders always score their tricks. First team to 41 wins.
+// Bidding (Jawaker rules) goes round from the dealer's left: 7..13 or pass, every bid higher than the last, and a
+// player who passes is out of the bidding. It ends when only the top bidder is left (or someone bids 13).
+// The highest bidder names the trump (الطرنيب) and leads.
+// Made: the bidders score the tricks they took, the defenders nothing. Failed: the bidders lose the bid and the
+// defenders score their tricks. All 13 tricks (كبوت): 26 if bid, 16 if not; a failed bid of 13 costs 16.
+// First team to 41 wins.
 import * as C from "./cards.js";
 export const TARGET = 41;
 export const seats = () => 4;
@@ -17,7 +20,7 @@ function newDeal(G) {
   G.dealer = (G.dealer + 1) % 4;
   G.hands = C.deal(4, 13, C.shuffle(C.deck()));
   G.phase = "bid"; G.bids = [null, null, null, null]; G.bid = 0; G.bidder = null; G.trump = null;
-  G.cur = (G.dealer + 1) % 4; G.nbid = 0; G.trick = []; G.last = null; G.tricks = [0, 0, 0, 0];
+  G.cur = (G.dealer + 1) % 4; G.out = [false, false, false, false]; G.trick = []; G.last = null; G.tricks = [0, 0, 0, 0];
   C.ev(G, { k: "deal", s: G.dealer });
 }
 const SUITN = { S: "سبيت ♠", H: "كبة ♥", D: "ديناري ♦", C: "سباتي ♣" };
@@ -34,12 +37,14 @@ export function legal(G, s) {
 }
 export function act(G, s, id) {
   if (G.phase === "bid") {
-    G.nbid++;
-    if (id === "pass") { G.bids[s] = 0; C.ev(G, { k: "say", s, text: "باس" }); }
+    if (id === "pass") { G.bids[s] = 0; G.out[s] = true; C.ev(G, { k: "say", s, text: "باس" }); }
     else { const b = +id.slice(2); G.bids[s] = b; G.bid = b; G.bidder = s; C.ev(G, { k: "say", s, text: "بيد " + b }); }
-    if (G.nbid < 4) { G.cur = (s + 1) % 4; return; }
-    if (G.bidder == null) { C.ev(G, { k: "say", s, text: "الكل باس، توزيع جديد" }); newDeal(G); return; }
-    G.phase = "trump"; G.cur = G.bidder; return;
+    const left = [0, 1, 2, 3].filter((p) => !G.out[p]);
+    if (!left.length) { C.ev(G, { k: "say", s, text: "الكل باس، توزيع جديد" }); newDeal(G); return; }
+    if (G.bidder != null && (G.bid === 13 || (left.length === 1 && left[0] === G.bidder))) { G.phase = "trump"; G.cur = G.bidder; return; }
+    let p = s;
+    do p = (p + 1) % 4; while (G.out[p]);
+    G.cur = p; return;
   }
   if (G.phase === "trump") {
     G.trump = id.slice(2); G.phase = "play"; G.cur = G.bidder;
@@ -55,11 +60,12 @@ export function act(G, s, id) {
   if (G.hands[w].length) return;
   // score the deal
   const bt = team(G.bidder), got = [G.tricks[0] + G.tricks[2], G.tricks[1] + G.tricks[3]];
-  const made = got[bt] >= G.bid;
-  G.scores[bt] += made ? got[bt] : -G.bid;
-  G.scores[1 - bt] += got[1 - bt];
+  const made = got[bt] >= G.bid, pts = [0, 0];
+  if (made) pts[bt] = got[bt] === 13 ? (G.bid === 13 ? 26 : 16) : got[bt];
+  else { pts[bt] = G.bid === 13 ? -16 : -G.bid; pts[1 - bt] = got[1 - bt] === 13 ? 16 : got[1 - bt]; }
+  G.scores[0] += pts[0]; G.scores[1] += pts[1];
   G.deals++;
-  G.result = { text: made ? `الفريق جاب ${got[bt]} من ${G.bid}` : `الفريق وقع: جاب ${got[bt]} بس من ${G.bid}`, scores: G.scores.slice() };
+  G.result = { text: made ? (got[bt] === 13 ? `كبوت! الفريق جاب الـ١٣ لمّة` : `الفريق جاب ${got[bt]} من ${G.bid}`) : `الفريق وقع: جاب ${got[bt]} بس من ${G.bid}`, scores: G.scores.slice() };
   C.ev(G, { k: "end", text: G.result.text });
   if (G.scores[0] >= TARGET || G.scores[1] >= TARGET) {
     G.over = true; G.cur = null;
@@ -95,8 +101,9 @@ export function bot(G, s, level = "normal") {
   const h = G.hands[s], L = legal(G, s), hard = level === "hard";
   if (G.phase === "bid") {
     const e = Math.floor(estimate(h) + (hard ? 0 : Math.random() * 1.2 - 0.6));
-    const want = Math.max(7, G.bid + 1);
-    return e >= want && want <= 13 ? "b:" + want : "pass";
+    const want = Math.max(7, G.bid + 1), mate = G.bidder != null && G.bidder % 2 === s % 2;
+    // don't push the partner's bid up without a clearly better hand
+    return e >= want + (mate ? 2 : 0) && want <= 13 ? "b:" + want : "pass";
   }
   if (G.phase === "trump") {
     let best = "S", bv = -1;

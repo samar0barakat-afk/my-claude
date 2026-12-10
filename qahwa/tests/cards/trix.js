@@ -9,15 +9,17 @@ export const teams = (o) => o.mode === "complex";
 const doubleable = (G, c) => (c === "KH" && ["king", "complex"].includes(G.contract)) || (C.base(c)[0] === "Q" && ["queens", "complex"].includes(G.contract));
 
 export function create(o = {}) {
-  const mode = o.mode === "complex" ? "complex" : "trix", start = Math.floor(Math.random() * 4);
+  const mode = o.mode === "complex" ? "complex" : "trix", start = 0;
   const G = { game: "trix", mode, n: 4, start, kingdom: 0, scores: [0, 0, 0, 0], left: {}, over: false, winners: null, deals: 0 };
   for (let s = 0; s < 4; s++) G.left[s] = SETS[mode].slice();
-  newDeal(G);
+  newDeal(G, true);
   return G;
 }
-function newDeal(G) {
-  G.king = (G.start + G.kingdom) % 4;
+function newDeal(G, first = false) {
   G.hands = C.deal(4, 13, C.shuffle(C.deck()));
+  // Jawaker: whoever is dealt the 7 of hearts owns the first kingdom; the kingdoms then go round the table
+  if (first) G.start = G.hands.findIndex((h) => h.includes("7H"));
+  G.king = (G.start + G.kingdom) % 4;
   G.phase = "choose"; G.contract = null; G.cur = G.king; G.trick = []; G.last = null;
   G.taken = [[], [], [], []]; G.tricks = [0, 0, 0, 0]; G.dbl = {}; G.layout = {}; G.done = []; G.dq = [];
   C.ev(G, { k: "deal", s: G.king });
