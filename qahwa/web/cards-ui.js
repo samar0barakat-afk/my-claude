@@ -72,7 +72,7 @@ document.body.appendChild(rules);
 rules.addEventListener('click',e=>{if(e.target===rules||e.target.closest('[data-close]'))rules.classList.add('hide');});
 $('cdRules').onclick=()=>{const g=room?.game;$('cdRulesT').textContent='إزاي تلعب '+(GAMES[g]?.name||'');$('cdRulesL').innerHTML=(RULES[g]||[]).map(x=>`<li>${x}</li>`).join('');rules.classList.remove('hide');};
 
-let me=null,room=null,view=null,hand=[],legal=[],chan=null,poll=null,busy=false,anim=false,asked=0,shownWin='',seenSeq=0,queue=Promise.resolve(),choice=null,bubbles={};
+let floorSeen=new Set(),gone='',seenTk=new Set(),me=null,room=null,view=null,hand=[],legal=[],chan=null,poll=null,busy=false,anim=false,asked=0,shownWin='',seenSeq=0,queue=Promise.resolve(),choice=null,bubbles={};
 function showPage(on){
   document.querySelectorAll('.wrap > section').forEach(s=>s.classList.toggle('hide',s!==sec||!on));
   $('tabbar').classList.toggle('hide',on);document.body.classList.toggle('withtabs',!on);
@@ -109,8 +109,10 @@ async function onRoom(r){
       render();
       if(e.k==='card')A.sfx.card();
       if(e.k==='end'){await toast(e.text);continue;}
-      await sleep(e.k==='take'?700:e.s===me.seat?250:550);}
+      if(e.k==='take'){await sleep(650);$('cdMid').querySelectorAll('.tk').forEach(x=>x.classList.add('go','to'+rel(e.s)));A.sfx.step();await sleep(400);gone=(view.trick||[]).map(p=>p.s+p.c).join();seenTk.clear();continue;}
+      await sleep(e.s===me.seat?250:550);}
     anim=false;}
+  if(!me)return; // left the table while the moves were playing
   const last=(S.frames||[]).reduce((m,f)=>Math.max(m,f.ev?.seq||0),0);seenSeq=Math.max(seenSeq,last,S.ev?.seq||0);
   const was=view&&view.cur===me.seat;view=S;render();
   if(myTurn()&&!was){A.sfx.turn();try{navigator.vibrate?.(60)}catch{}}}
@@ -131,7 +133,7 @@ function card(c,cls=''){
 function seatBox(s){
   const p=room.seats[s]||{},st=view,turn=st.cur===s&&!st.over,b=bubbles[s]&&bubbles[s].until>Date.now()?bubbles[s].text:'';
   const mate=teamsMode()&&rel(s)===2;
-  return`<div class="cdp${turn?' turn':''}${mate?' mate':''}"><span class="mini-av" data-fr="${esc(p.frame||'none')}">${face(p)}</span><b>${esc(p.name||'')}${p.bot&&!p.away?' 🤖':''}</b><small>${mate?'🤝 ':''}${st.counts?.[s]??0} ورقة${st.king===s?' · 👑':''}</small>${b?`<span class="dmsay">${names(b)}</span>`:''}${turn?'<em class="dmtm"><u id="cdTm'+s+'"></u></em>':''}</div>`;}
+  return`<div class="cdp${turn?' turn':''}${mate?' mate':''}" data-s="${s}"><span class="mini-av" data-fr="${esc(p.frame||'none')}">${face(p)}</span><b>${esc(p.name||'')}${p.bot&&!p.away?' 🤖':''}</b><small>${mate?'🤝 ':''}${st.counts?.[s]??0} ورقة${st.king===s?' · 👑':''}</small>${b?`<span class="dmsay">${names(b)}</span>`:''}</div>`;}
 function render(){
   if(!me||!room)return;
   const lobby=room.status==='lobby',st=view;
@@ -152,8 +154,11 @@ function render(){
   let mid='';
   // basra's floor and the trix layout live in the middle of the table; hand's groups go under it
   const inMid=room.game==='basra'||room.game==='trix';
-  if(inMid&&(st.rows||[]).length)mid+=`<div class="cdfloor">${st.rows.map(r=>`<div>${room.game==='trix'?`<b>${esc(r.label)}</b>`:''}${r.cards.map(c=>card(c,'sm')).join('')}</div>`).join('')}</div>`;
-  if(room.game!=='basra')for(const p of st.trick||[]){mid+=`<div class="tk r${rel(p.s)}${st.trickWon===p.s?' won':''}">${card(p.c)}</div>`;}
+  const was=floorSeen;floorSeen=new Set((st.rows||[]).flatMap(r=>r.cards));
+  if(inMid&&(st.rows||[]).length)mid+=`<div class="cdfloor">${st.rows.map(r=>`<div>${room.game==='trix'?`<b>${esc(r.label)}</b>`:''}${r.cards.map(c=>card(c,'sm'+(was.size&&!was.has(c)?' new':''))).join('')}</div>`).join('')}</div>`;
+  if(!(st.trick||[]).length)seenTk.clear();
+  const tkKey=(st.trick||[]).map(p=>p.s+p.c).join();
+  if(room.game!=='basra'&&!(st.trickWon!=null&&tkKey===gone))for(const p of st.trick||[]){const k=p.s+':'+p.c,nw=!seenTk.has(k);seenTk.add(k);mid+=`<div class="tk r${rel(p.s)}${st.trickWon===p.s?' won':''}${nw?' new':''}">${card(p.c)}</div>`;}
   if(room.game==='hand'){mid+=`<div class="cdpile"><span class="pc back"><small>${st.deck}</small></span>${st.pile?card(st.pile):'<span class="pc empty"></span>'}</div>`;}
   if(st.trump)mid+=`<div class="cdtrump ${st.trump==='H'||st.trump==='D'?'red':''}">${SN[st.trump]}︎</div>`;
   $('cdMid').innerHTML=mid;
@@ -178,9 +183,25 @@ function render(){
   else if(st.cur===me.seat&&mp.away)txt='بوت بيلعب مكانك.';
   else if(st.cur===me.seat)txt='دورك…';
   else txt=st.cur!=null?`مستنيين ${esc(nm(st.cur))}...`:'';
-  $('cdStatus').innerHTML=txt;$('cdStatus').classList.toggle('me',mine);
+  const hn=mine&&!choice?hint(st):'';
+  $('cdStatus').innerHTML=txt+(hn?`<span class="cdhint">${hn}</span>`:'');$('cdStatus').classList.toggle('me',mine);
   if(st.over&&!anim&&shownWin!==room.id+':'+room.version)showWin();}
 
+// A short line explaining why some cards are dark, or what this phase asks for (Jawaker shows the same kind of help).
+function hint(st){
+  const g=room.game,tr=st.trick||[],cards=legal.filter(a=>a.c).map(a=>a.c);
+  if(g==='hand'){if(legal.some(a=>a.id==='draw'))return'اسحب ورقة، أو خد الورقة المرمية لو هتنزّلها في نفس الدور.';
+    if(legal.some(a=>a.id==='down'))return'تقدر تنزّل دلوقتي، وبعدين ارمي ورقة.';return'ارمي ورقة عشان تخلّص دورك.';}
+  if(g==='basra')return'الورقة بتلمّ اللي زيها أو أي مجموعة مجموعها قدّها. الولد بيكنس الأرض.';
+  if(legal.some(a=>a.id&&a.id.startsWith('b:')))return'زايد أعلى من اللي قبلك، أو قول باس وتخرج من المزايدة.';
+  if(legal.some(a=>a.id&&a.id.startsWith('t:')))return'اختار النقشة اللي معاك منها كتير وكبار.';
+  if(legal.some(a=>a.id==='dbl'))return'لو دبّلت: اللي ياخد الورقة يدفع الضعف وإنت تكسب نصهم.';
+  if(legal.some(a=>a.id&&a.id.startsWith('k:')))return'اختار العقد اللي يناسب ورقك.';
+  if(legal.some(a=>a.id==='pass'))return'مالكش ورقة تنزل جنب اللي على الترابيزة، دوس باس.';
+  if(tr.length&&cards.length<hand.length){const su=tr[0].c.split('.')[0][1];if(cards.every(c=>c.split('.')[0][1]===su))return`لازم تنزل ${SN[su]}︎ لأن معاك منها.`;}
+  if(tr.length&&cards.length===hand.length&&g==='tarneeb'&&st.trump)return`مالكش ${SN[tr[0].c[1]]}︎: تقدر تطرنب بـ${SN[st.trump]}︎ أو ترمي أي ورقة.`;
+  if(!tr.length&&cards.length<hand.length&&g==='trix')return'مينفعش تبدأ بالكبة وإنت معاك نقشات تانية.';
+  return'';}
 function renderLobby(){
   const S=room.seats,n=room.n,pub=!!room.public,host=me.seat===0&&!pub,g=GAMES[room.game];
   $('cdLobbyTitle').textContent=pub?`⚡ ${g.name} أونلاين`:'كود الترابيزة';
@@ -220,8 +241,9 @@ $('cdShare').onclick=async()=>{const text=`تعالى نلعب ${GAMES[room.game
 
 setInterval(()=>{if(!me||!room)return;if(room.status==='lobby'){if(room.public)renderLobby();return;}
   const st=view;if(!st||st.over||!st.deadline)return;
-  const left=st.deadline-Date.now(),u=$('cdTm'+st.cur);if(u)u.style.width=Math.max(0,Math.min(100,left/300))+'%';
-  if(left<-1500&&asked!==st.deadline){asked=st.deadline;api({action:'timeout',code:me.code,token:me.token}).catch(()=>{asked=0;});}},500);
+  const left=st.deadline-Date.now(),host=st.cur===me.seat?$('cdMe'):sec.querySelector(`.cdp[data-s="${st.cur}"]`);
+  window.FEEL.clock(sec,host,st.deadline,30000,st.cur===me.seat&&!room.seats[me.seat]?.bot);
+  if(left<-1500&&asked!==st.deadline){asked=st.deadline;api({action:'timeout',code:me.code,token:me.token}).catch(()=>{asked=0;});}},250);
 
 const saved=LSget('jk_cards',null);
 if(saved&&!LSget('jk_session',null)&&!LSget('jk_tawla',null)&&!LSget('jk_domino',null))setTimeout(()=>enter(saved).catch(()=>LSset('jk_cards',null)),400);

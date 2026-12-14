@@ -64,7 +64,7 @@ document.body.appendChild(rules);
 rules.addEventListener('click',e=>{if(e.target===rules||e.target.closest('[data-close]'))rules.classList.add('hide');});
 $('twRules').onclick=()=>rules.classList.remove('hide');
 
-let me=null,room=null,chan=null,poll=null,made=[],sel=null,busy=false,asked=0,shownWin='';
+let rolled=false,me=null,room=null,chan=null,poll=null,made=[],sel=null,busy=false,asked=0,shownWin='';
 function showPage(on){
   document.querySelectorAll('.wrap > section').forEach(s=>s.classList.toggle('hide',s!==sec||!on));
   $('tabbar').classList.toggle('hide',on);document.body.classList.toggle('withtabs',!on);
@@ -85,7 +85,8 @@ function onRoom(r){
   const fresh=!room||r.version>room.version;room=r;
   if(fresh){made=[];sel=null;
     const S=r.state;if(S&&!S.over&&S.cur===me.seat)A.sfx.turn();
-    if(S?.log?.length&&fresh)A.sfx.card();}
+    rolled=true;const lm=S?.log?.[S.log.length-1];
+    if(lm&&lm.p!==me.seat&&lm.moves?.length)lm.moves.forEach((_,k)=>setTimeout(()=>A.sfx.step(),k*140));else if(S?.log?.length)A.sfx.card();}
   render();}
 
 // ---------- board geometry ----------
@@ -136,6 +137,11 @@ function render(){
     h+=chk(185,y,p,can?`class="twsrc${sel===-1?' sel':''}" data-src="-1"`:'');}}
   // borne off
   for(const p of[0,1]){const n=b.off[p],mine=p===me.seat;for(let k=0;k<n;k++){const y=mine?314-k*8:16+k*8;h+=`<rect x="${OFFX+2}" y="${y-3}" width="26" height="6" rx="2" fill="${COL[p][1]}" stroke="${COL[p][2]}" stroke-width=".8"/>`;}}
+  // the opponent's last move
+  const lm=S.log?.[S.log.length-1];
+  if(lm&&lm.p!==me.seat&&!made.length)for(const mv of lm.moves||[]){
+    for(const [pt,on] of [[mv[0],0],[mv[1],1]]){if(pt<0)continue;const d=disp(pt),n=Math.abs(b.pts[pt]),[x,y]=checkerXY(d,Math.max(0,on?n-1:n),Math.max(n,1));
+      h+=`<circle class="twlast" cx="${x}" cy="${y}" r="${on?14:9}" fill="none" stroke="#ffd34d" stroke-width="${on?2.4:1.4}" stroke-dasharray="${on?'':'3 3'}"/>`;}}
   // destinations
   for(const m of dests){if(m[1]===-1){h+=`<rect class="twdst" data-dst="-1" x="${OFFX-2}" y="${me.seat===0?190:10}" width="34" height="130" rx="8" fill="rgba(255,211,77,.25)" stroke="#ffd34d" stroke-width="2"/>`;continue;}
     const d=disp(m[1]),n=Math.max(0,b.pts[m[1]]*(me.seat?-1:1)),[x,y]=checkerXY(d,n,n+1);
@@ -143,12 +149,12 @@ function render(){
   // dice in the middle of the player's right half
   if(S.dice&&!S.over){const dbl=S.dice[0]===S.dice[1],all=dbl?[S.dice[0],S.dice[0],S.dice[0],S.dice[0]]:S.dice.slice(),used=S.cur===me.seat?made.map(m=>m[2]):[];
     const marks=all.map(v=>{const k=used.indexOf(v);if(k>=0){used.splice(k,1);return true;}return false;});
-    const cx=S.cur===me.seat?275:95;all.forEach((v,k)=>{h+=die(cx+(k-(all.length-1)/2)*30,165,v,marks[k]);});}
+    const cx=S.cur===me.seat?275:95;all.forEach((v,k)=>{h+=`<g class="${rolled?'twroll':''}">${die(cx+(k-(all.length-1)/2)*30,165,v,marks[k])}</g>`;});rolled=false;}
   $('twSvg').innerHTML=h;
   // status
   let st='';
   if(S.over)st=S.winner===me.seat?'كسبت! 🏆':'خسرت المرة دي.';
-  else if(S.cur===me.seat&&!room.seats[me.seat]?.bot)st=opts.length?(sel==null?'دورك: دوس على حجر من الحجارة اللي بتلمع.':'دوس على النقطة الدهبي.'):'بيتبعت...';
+  else if(S.cur===me.seat&&!room.seats[me.seat]?.bot)st=opts.length?(sel==null?(liveBoard().bar[me.seat]?'دورك: لازم تدخّل الحجر المضروب الأول.':'دورك: دوس على حجر من الحجارة اللي بتلمع.'):'دوس على النقطة الدهبي.'):'بيتبعت...';
   else st=`مستنيين ${esc(room.seats[S.cur]?.name||'')}...`;
   const last=S.log?.[S.log.length-1];if(last&&!last.moves.length&&last.p!==me.seat)st=`${esc(room.seats[last.p]?.name||'')} مالوش حركة بالزهر ${last.dice.join(' و ')}. `+st;
   $('twStatus').innerHTML=st;$('twUndo').classList.toggle('hide',!made.length||S.cur!==me.seat);
@@ -173,8 +179,9 @@ $('twUndo').onclick=()=>{made=[];sel=null;render();};
 
 // timer: if the player whose turn it is runs out of time, a bot plays for them
 setInterval(()=>{const S=room?.state;if(!me||!S||S.over||!S.deadline)return;
+  if(room.status!=='lobby')window.FEEL.clock(sec,$(S.cur===me.seat?'twMe':'twOpp'),S.deadline,40000,S.cur===me.seat&&!room.seats[me.seat]?.bot);
   if(Date.now()>S.deadline+1500&&asked!==S.deadline){asked=S.deadline;api({action:'timeout',code:me.code,token:me.token}).catch(()=>{asked=0;});}
-  if(room.status==='lobby')render();},1000);
+  if(room.status==='lobby'&&Date.now()%1000<250)render();},250);
 
 function showWin(){const S=room.state;shownWin=room.id+S.log.length;const won=S.winner===me.seat,rw=S.rewards?.[me.seat];
   $('twWinT').textContent=won?'كسبت! 🏆':'خسرت 😅';$('twWinP').textContent=won?'طلّعت حجارتك الـ١٥ الأول.':'الخصم سبقك المرة دي.';

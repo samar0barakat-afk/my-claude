@@ -32,7 +32,7 @@
 .pc.back{background:repeating-linear-gradient(45deg,#7a2416 0 6px,#5a1a10 6px 12px);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 2px #e0a54a;color:#fff}
 .pc.back small{font-size:13px;font-weight:700}
 .pc.empty{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px dashed rgba(255,255,255,.3)}
-.tk{position:absolute;left:50%;top:50%;transition:transform .25s;animation:dmpop .3s ease-out}
+.tk{position:absolute;left:50%;top:50%;transition:transform .25s}
 .tk.r0{transform:translate(-50%,-6%)}
 .tk.r2{transform:translate(-50%,-94%)}
 .tk.r1{transform:translate(8%,-50%)}

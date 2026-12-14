@@ -100,6 +100,7 @@ async function onRoom(r){
       if(f.ev.k==='end'&&S.result){await roundSheet(S.result);}else await sleep(f.ev.s===me.seat&&f.ev.k==='play'?250:650);}
     anim=false;}
   else if(!view&&S.result&&!S.over&&S.frames?.some(f=>f.ev?.k==='end'))roundSheet(S.result);
+  if(!me)return; // left the table while the moves were playing
   const last=(S.frames||[]).reduce((m,f)=>Math.max(m,f.ev?.seq||0),0);seenSeq=Math.max(seenSeq,last,S.ev?.seq||0);
   fresh=null;const was=view&&view.cur===me.seat;view=S;render();
   if(myTurn()&&!was){A.sfx.turn();try{navigator.vibrate?.(60)}catch{}}}
@@ -158,8 +159,8 @@ function render(){
   // the other players, next one first
   let o='';for(let k=1;k<n;k++){const s=(me.seat+k)%n,p=room.seats[s]||{},turn=st.cur===s&&!st.over,mate=n===4&&k===2;
     const said=fresh&&fresh.s===s&&(fresh.k==='pass'||fresh.k==='draw')?`<span class="dmsay">${fresh.k==='pass'?'عدّى 🙅':'سحب ✋'}</span>`:'';
-    o+=`<div class="dmp${turn?' turn':''}${mate?' mate':''}"><span class="mini-av" data-fr="${esc(p.frame||'none')}">${face(p)}</span><b>${esc(p.name||'')}${p.bot&&!p.away?' 🤖':''}</b>
-     <small>${mate?'🤝 شريكك · ':''}${st.counts[s]} حتت${p.away?' · بوت مكانه':''}</small><i class="dmbacks">${'<span></span>'.repeat(Math.min(st.counts[s],7))}</i>${said}${turn?'<em class="dmtm"><u id="dmTm'+s+'"></u></em>':''}</div>`;}
+    o+=`<div class="dmp${turn?' turn':''}${mate?' mate':''}" data-s="${s}"><span class="mini-av" data-fr="${esc(p.frame||'none')}">${face(p)}</span><b>${esc(p.name||'')}${p.bot&&!p.away?' 🤖':''}</b>
+     <small>${mate?'🤝 شريكك · ':''}${st.counts[s]} حتت${p.away?' · بوت مكانه':''}</small><i class="dmbacks">${'<span></span>'.repeat(Math.min(st.counts[s],7))}</i>${said}</div>`;}
   $('dmOthers').innerHTML=o;$('dmOthers').dataset.n=n;
   $('dmStock').classList.toggle('hide',n!==2);$('dmStock').textContent=`📦 البنك: ${st.stock}`;
   drawBoard(st);
@@ -176,7 +177,8 @@ function render(){
   let txt='';
   if(st.over)txt=st.winner===T?'كسبتوا الماتش! 🏆':'خسرتوا الماتش المرة دي.';
   else if(busy)txt='بيتبعت...';
-  else if(mine)txt=choice?'اختار الطرف اللي هتحط عليه:':'دورك: اختار حتة من اللي بتنوّر.';
+  else if(mine){const e=D.ends(st.line);
+    txt=choice?'اختار الطرف اللي هتحط عليه:':st.must?`دورك: افتح بالـ${st.must.split('-').join('‑')}.`:e?`دورك: حط حتة فيها ${e[0]===e[1]?e[0]:e[0]+' أو '+e[1]}.`:'دورك: اختار حتة من اللي بتنوّر.';}
   else if(st.cur===me.seat&&mp.away)txt='بوت بيلعب مكانك.';
   else if(st.cur===me.seat)txt='دورك…';
   else txt=`مستنيين ${esc(room.seats[st.cur]?.name||'')}...`;
@@ -232,8 +234,9 @@ $('dmShare').onclick=async()=>{const text=`تعالى نلعب دومينو عل
 // turn clock, and asking the server to let a bot play for someone who ran out of time
 setInterval(()=>{if(!me||!room)return;if(room.status==='lobby'){if(room.public)renderLobby();return;}
   const st=view;if(!st||st.over||!st.deadline)return;
-  const left=st.deadline-Date.now(),u=$('dmTm'+st.cur);if(u)u.style.width=Math.max(0,Math.min(100,left/250))+'%';
-  if(left<-1500&&asked!==st.deadline){asked=st.deadline;api({action:'timeout',code:me.code,token:me.token}).catch(()=>{asked=0;});}},500);
+  const left=st.deadline-Date.now(),host=st.cur===me.seat?$('dmMe'):sec.querySelector(`.dmp[data-s="${st.cur}"]`);
+  window.FEEL.clock(sec,host,st.deadline,25000,st.cur===me.seat&&!room.seats[me.seat]?.bot);
+  if(left<-1500&&asked!==st.deadline){asked=st.deadline;api({action:'timeout',code:me.code,token:me.token}).catch(()=>{asked=0;});}},250);
 
 // come back to a table after a reload
 const saved=LSget('jk_domino',null);

@@ -27,7 +27,7 @@ let muted=LS.get('jk_mute',false);
 let acct=LS.get('jk_acct',null),homeMode=LS.get('jk_mode','classic'),homeStake=LS.get('jk_stake',0);
 const STAKES=[0,100,500,1000];
 let me=null,room=null,view=null,hand=[],sel=null,busy=false,anim=false,chan=null,poll=null,queue=Promise.resolve();
-let rot=0,builtRot=null,pileKey='',unread=0,msgs=[],lastSent=0,askedFor=0,wasMyTurn=false;
+let tickSec=0,rot=0,builtRot=null,pileKey='',unread=0,msgs=[],lastSent=0,askedFor=0,wasMyTurn=false;
 const spd=()=>SPEEDS.find(s=>s[0]===(room?.speed||'normal'))||SPEEDS[1];
 
 // ================= sound =================
@@ -42,7 +42,7 @@ function noise(d=.08,v=.2,freq=2500){if(muted)return;const c=ac();if(!c)return;c
   s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=v;s.connect(f).connect(g).connect(c.destination);s.start();}
 const sfx={step:()=>tone(1250,.045,'triangle',.05),card:()=>noise(.1,.35,3200),out:()=>tone(300,.2,'sine',.16,480),
   kill:()=>{noise(.28,.45,350);tone(170,.4,'sawtooth',.07,-110)},safe:()=>{tone(880,.12,'sine',.1);tone(1320,.22,'sine',.1,0,.1)},
-  turn:()=>{tone(660,.1,'sine',.13);tone(990,.18,'sine',.13,0,.11)},chat:()=>tone(1500,.05,'sine',.05),burn:()=>noise(.25,.2,900),
+  turn:()=>{tone(660,.1,'sine',.13);tone(990,.18,'sine',.13,0,.11)},tick:()=>tone(1900,.035,'square',.035),chat:()=>tone(1500,.05,'sine',.05),burn:()=>noise(.25,.2,900),
   win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.32,'triangle',.12,0,i*.13)),lose:()=>[392,330,262].forEach((f,i)=>tone(f,.4,'sine',.1,0,i*.2))};
 
 // ================= api =================
@@ -424,6 +424,7 @@ function tapCard(ci){
   if(sel&&sel.ci===ci){sel=null;renderInteractive();return;}
   const moves=gen(view,me.seat,hand[ci],mode());
   if(!moves.length){sel=null;renderInteractive();$('status').textContent='الورقة دي مالهاش حركة دلوقتي، جرّب ورقة تانية.';return;}
+  if(moves.length===1)return send(ci,moves[0].keys); // only one thing this card can do: play it on the first tap
   sel={ci,moves,keys:[]};step();}
 $('hand').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b)tapCard(+b.dataset.ci);});
 $('svg').addEventListener('click',e=>{const g=e.target.closest('.mb');if(!g||!sel||!view)return;
@@ -474,6 +475,7 @@ setInterval(()=>{
   const total=spd()[2]*1000,left=d-Date.now(),rel=(view.cur-me.seat+4)%4,el=$('av'+rel);
   el.querySelector('.tm').style.strokeDashoffset=(182.2*(1-Math.max(0,Math.min(1,left/total)))).toFixed(1);
   el.classList.toggle('low',left<8000);
+  if(view.cur===me.seat&&!room.seats[me.seat]?.bot){const s=Math.ceil(left/1000);if(s>0&&s<=5&&s!==tickSec){tickSec=s;sfx.tick();if(s===5)try{navigator.vibrate?.([80,60,80])}catch{}}}
   if(left<-1500&&askedFor!==d){askedFor=d;api({action:'timeout',code:me.code,token:me.token}).catch(()=>{askedFor=0;});}
 },250);
 $('backBtn').onclick=async()=>{$('backBtn').disabled=true;try{await api({action:'back',code:me.code,token:me.token});}catch(e){$('status').textContent=e.message;}$('backBtn').disabled=false;};

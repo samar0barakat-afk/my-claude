@@ -72,3 +72,34 @@
 .card.face.red .cc{background:linear-gradient(160deg,#c8102e,#7c0718)}
 .card.face .cc small{color:#ffd97a}
 .card.ace .cc{font-size:3.8em}
+
+/* ---- shared table feel (feel.js): countdown ring around the avatar whose turn it is ---- */
+.mini-av.tick::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--gold,#e0a54a) calc(var(--t,1)*360deg),rgba(0,0,0,.35) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));
+  transition:background .25s linear}
+.mini-av.tick.low::before{background:conic-gradient(#ff5a5a calc(var(--t,1)*360deg),rgba(0,0,0,.35) 0);animation:lowpulse .5s ease-in-out infinite alternate}
+@keyframes lowpulse{to{filter:drop-shadow(0 0 5px #ff5a5a)}}
+
+/* cards: a newly played card flies in from its player; a won trick slides to the winner */
+.tk.new.r0{animation:fly0 .32s cubic-bezier(.2,.8,.3,1)}
+.tk.new.r1{animation:fly1 .32s cubic-bezier(.2,.8,.3,1)}
+.tk.new.r2{animation:fly2 .32s cubic-bezier(.2,.8,.3,1)}
+.tk.new.r3{animation:fly3 .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes fly0{from{transform:translate(-50%,180%) scale(1.2);opacity:.3}}
+@keyframes fly1{from{transform:translate(160%,-50%) scale(.7);opacity:.3}}
+@keyframes fly2{from{transform:translate(-50%,-260%) scale(.7);opacity:.3}}
+@keyframes fly3{from{transform:translate(-260%,-50%) scale(.7);opacity:.3}}
+.tk.go{transition:transform .38s ease-in,opacity .38s ease-in;opacity:0}
+.tk.go.to0{transform:translate(-50%,200%) scale(.5)}
+.tk.go.to1{transform:translate(200%,-50%) scale(.5)}
+.tk.go.to2{transform:translate(-50%,-300%) scale(.5)}
+.tk.go.to3{transform:translate(-300%,-50%) scale(.5)}
+.cdfloor .pc.new{animation:dmpop .35s ease-out}
+.cdhint{display:block;margin-top:2px;font-size:12.5px;color:#ffd34d;font-weight:700}
+
+/* backgammon: dice tumble when rolled, and the opponent's last move is marked */
+.twroll{animation:twroll .55s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes twroll{0%{transform:rotate(-200deg) scale(.4) translateY(-30px);opacity:0}70%{opacity:1}100%{transform:none}}
+.twlast{pointer-events:none;animation:twfade 2.4s ease-out forwards}
+@keyframes twfade{0%,60%{opacity:1}100%{opacity:.35}}
