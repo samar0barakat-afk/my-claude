@@ -45,18 +45,28 @@ MAX_CHUNK_CHARS = 1200
 SCRIPT_HEADINGS = ("## النص", "## script")
 
 
-def load_api_key():
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if key:
-        return key
-    here = pathlib.Path(__file__).resolve().parent
-    for env_file in (pathlib.Path.cwd() / ".env", here.parent / ".env"):
+ENV_FILE = pathlib.Path(__file__).resolve().parent.parent / ".env"
+
+
+def read_env_files():
+    """Values from .env in the current folder and youtube/.env (first wins)."""
+    values = {}
+    for env_file in (pathlib.Path.cwd() / ".env", ENV_FILE):
         if env_file.is_file():
-            for line in env_file.read_text(encoding="utf-8").splitlines():
+            for line in env_file.read_text(encoding="utf-8-sig").splitlines():
                 line = line.strip()
-                if line.startswith("GEMINI_API_KEY="):
-                    return line.split("=", 1)[1].strip().strip('"').strip("'")
-    return ""
+                if "=" in line and not line.startswith("#"):
+                    k, v = line.split("=", 1)
+                    values.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    return values
+
+
+def setting(name, default=""):
+    return os.environ.get(name, "").strip() or read_env_files().get(name) or default
+
+
+def load_api_key():
+    return setting("GEMINI_API_KEY")
 
 
 def extract_script(text):
@@ -164,13 +174,15 @@ def write_wav(path, pcm_parts, pause_seconds=0.4):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("script", type=pathlib.Path, help="script .md or .txt file")
     ap.add_argument("--out", type=pathlib.Path,
                     help="output WAV (default: youtube/output/<script name>.wav)")
-    ap.add_argument("--voice", default=os.environ.get("GEMINI_TTS_VOICE", DEFAULT_VOICE))
-    ap.add_argument("--model", default=os.environ.get("GEMINI_TTS_MODEL", DEFAULT_MODEL))
+    ap.add_argument("--voice", default=setting("GEMINI_TTS_VOICE", DEFAULT_VOICE))
+    ap.add_argument("--model", default=setting("GEMINI_TTS_MODEL", DEFAULT_MODEL))
     ap.add_argument("--style", default=DEFAULT_STYLE,
                     help="how the voice should sound (English works best)")
     ap.add_argument("--dry-run", action="store_true",
