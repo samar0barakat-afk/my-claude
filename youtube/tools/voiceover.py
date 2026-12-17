@@ -32,7 +32,7 @@ import wave
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 DEFAULT_MODEL = "gemini-3.8-flash-tts"
-DEFAULT_VOICE = "Charon"
+DEFAULT_VOICE = "Kore"
 DEFAULT_STYLE = (
     "Speak in natural colloquial Egyptian Arabic (Cairene dialect, masri), "
     "not Modern Standard Arabic. Sound like a friendly Egyptian YouTuber "
