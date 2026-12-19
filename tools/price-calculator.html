@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة سعر الشحن للخليج</title>
+<meta name="claude:search" content="حاسبة تسعير بالعربي لمنتجات بتتشحن من مصر للسعودية ودول الخليج. بتدخل تمن المنتج بالجنيه والوزن وسعر الشحن للكيلو وسعر الصرف ونسبة المكسب، وتطلعلك سعر البيع المقترح بالريال وتفصيل التكلفة كأعمدة. Pricing calculator, landed cost and margin calculator for cross-border shipping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:#4fb3e8;--ink:#10223a;--org:#ff7a1a;--bg:light-dark(#ffffff,#0b1726);--tx:light-dark(#10223a,#e8f1f8);--mut:light-dark(#4a5b70,#9fb3c6);--line:light-dark(#d9e6ef,#22344a);--fld:light-dark(#f3f8fb,#12233a);--band:light-dark(#4fb3e8,#123a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:light-dark(#10223a,#e8f1f8)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 6px}
+header p{margin:0;max-width:60ch}
+.big{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;margin-top:22px}
+.big div span{display:block;font-size:14px}
+.big b{font:600 clamp(40px,9vw,72px)/1 Outfit,"IBM Plex Sans Arabic",sans-serif}
+.big .sm b{font-size:clamp(26px,5vw,36px)}
+.big small{font-size:18px;font-weight:600;margin-inline-start:6px}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;margin:0 0 12px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:16px 0 4px}
+legend{font-weight:700;padding-inline-end:8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px}
+label{display:block;font-size:14px;font-weight:600}
+label i{display:block;font-style:normal;font-weight:400;color:var(--mut);font-size:13px}
+input,select{width:100%;margin-top:4px;font:16px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--fld);color:var(--tx)}
+input:focus,select:focus,button:focus{outline:3px solid var(--org);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--org)}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.tr{height:22px;background:var(--fld);border-radius:4px;overflow:hidden}
+.tr div{height:100%;background:var(--sky)}
+.row.p .tr div{background:var(--org)}
+.row b{text-align:start;font-family:Outfit,sans-serif;font-weight:600}
+.note{background:var(--fld);border-radius:10px;padding:14px 16px;margin-top:18px;font-size:15px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.warn{color:light-dark(#b34700,#ffa766);font-weight:600}
+button{font:600 16px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:0;background:var(--org);color:#10223a;cursor:pointer;margin-top:14px}
+button.alt{background:transparent;border:1px solid var(--line);color:var(--tx);margin-inline-start:8px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>حاسبة سعر البيع للخليج</h1>
+<p>اكتبي تمن المنتج والشحن، والحاسبة تطلعلك سعر البيع بالريال بعد الشحن والضريبة ومكسبك.</p>
+<div class="big">
+<div><span>سعر البيع المقترح للقطعة</span><b id="oP">0</b><small>ريال</small></div>
+<div class="sm"><span>مكسبك الصافي في القطعة</span><b id="oPr">0</b><small>جنيه</small></div>
+<div class="sm"><span>إجمالي الأوردر</span><b id="oT">0</b><small>ريال</small></div>
+</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<form id="f" autocomplete="off">
+<fieldset><legend>المنتج</legend><div class="g">
+<label for="cost">تمن شراء القطعة<i>بالجنيه</i><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="350"></label>
+<label for="pack">التغليف للقطعة<i>بالجنيه</i><input id="pack" type="number" inputmode="decimal" min="0" step="any" value="15"></label>
+<label for="wt">وزن القطعة<i>بالكيلو، شامل التغليف</i><input id="wt" type="number" inputmode="decimal" min="0" step="any" value="0.5"></label>
+<label for="qty">عدد القطع في الأوردر<i>الشحن بيتقسم عليهم</i><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+</div></fieldset>
+
+<fieldset><legend>الشحن</legend><div class="g">
+<label for="meth">طريقة الشحن<i>بتحط سعر تقريبي من البحث</i><select id="meth">
+<option value="75">بري مجمّع (حوالي 75 جنيه/كيلو)</option>
+<option value="150">جوي مكتب شحن (حوالي 150 جنيه/كيلو)</option>
+<option value="275">البريد المصري (حوالي 275 جنيه/كيلو)</option>
+<option value="">سعر تاني (اكتبيه)</option>
+</select></label>
+<label for="kg">سعر الكيلو<i>بالجنيه، غيّريه لعرض السعر اللي معاكي</i><input id="kg" type="number" inputmode="decimal" min="0" step="any" value="75"></label>
+<label for="minw">أقل وزن بيتحاسب<i>بالكيلو، بعض الشركات بتحاسب كيلو كامل</i><input id="minw" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+<label for="loc">مواصلات لمكتب الشحن<i>بالجنيه للأوردر</i><input id="loc" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+</div></fieldset>
+
+<fieldset><legend>الفلوس والضريبة</legend><div class="g">
+<label for="rate">سعر الريال<i>كام جنيه للريال، حطي سعر النهارده</i><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="13.5"></label>
+<label for="ctry">البلد<select id="ctry">
+<option value="15">السعودية (ضريبة 15%)</option>
+<option value="5">الإمارات (ضريبة 5%)</option>
+<option value="10">البحرين (ضريبة 10%)</option>
+<option value="5">عُمان (ضريبة 5%)</option>
+<option value="0">الكويت (مفيش ضريبة قيمة مضافة)</option>
+<option value="0">قطر (مفيش ضريبة قيمة مضافة)</option>
+</select></label>
+<label for="vat">نسبة الضريبة %<input id="vat" type="number" inputmode="decimal" min="0" step="any" value="15"></label>
+<label for="who">مين يدفع الضريبة؟<select id="who">
+<option value="me">أنا (داخلة في السعر)</option>
+<option value="cust">الزبون عند الاستلام</option>
+</select></label>
+</div>
+<label class="chk" for="duty"><input id="duty" type="checkbox"> احسبي جمارك 5% احتياطي (المصادر مختلفة هل فيه إعفاء ولا لأ)</label>
+<label class="chk" for="decl"><input id="decl" type="checkbox" checked> رسم بيان جمركي 15 ريال للطرد (السعودية)</label>
+</fieldset>
+
+<fieldset><legend>المكسب</legend><div class="g">
+<label for="mg">نسبة المكسب %<i>من إجمالي التكلفة</i><input id="mg" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+<label for="pf">رسوم التحويل %<i>لو فيه رسوم على استلام الفلوس</i><input id="pf" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label for="rnd">تقريب السعر<select id="rnd">
+<option value="1">لأقرب ريال</option>
+<option value="5" selected>لأقرب 5 ريال</option>
+<option value="10">لأقرب 10 ريال</option>
+</select></label>
+</div></fieldset>
+<button type="button" id="cp">انسخي ملخص السعر</button><button type="button" class="alt" id="rs">رجّعي الأرقام الأصلية</button>
+<p id="msg" aria-live="polite" style="min-height:1.5em;margin:6px 0 0"></p>
+</form>
+
+<section>
+<h2>القطعة الواحدة بتتكلف إيه (بالريال)</h2>
+<div class="bars" id="bars"></div>
+<div class="note" id="notes"></div>
+</section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+الأرقام اللي في الصفحة أول ما تفتح مثال (بيجامة قطن). أسعار الشحن تقريبية من مواقع شركات شحن، وحكاية الإعفاء الجمركي في السعودية متضاربة. اتأكدي بعرض سعر مكتوب ومن شركة الشحن قبل ما تثبتي أسعارك.
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ids=['cost','pack','wt','qty','meth','kg','minw','loc','rate','ctry','vat','who','duty','decl','mg','pf','rnd'];
+const KEY='gulf-price-calc-v1';
+const defs={};ids.forEach(i=>{const e=$(i);defs[i]=e.type==='checkbox'?e.checked:e.value});
+const n=i=>{const x=parseFloat($(i).value);return isFinite(x)&&x>0?x:0};
+const f=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+let sum='';
+function calc(){
+  const qty=Math.max(1,Math.round(n('qty'))),rate=n('rate')||1;
+  const w=Math.max(n('wt')*qty,n('minw'));
+  const shipEGP=w*n('kg')+n('loc');
+  const goodsEGP=n('cost')+n('pack');
+  const shipPer=shipEGP/qty;
+  const costSAR=(goodsEGP+shipPer)/rate;
+  const profitSAR=costSAR*n('mg')/100;
+  const v=n('vat')/100,du=$('duty').checked?0.05:0,t=du+v*(1+du),pf=n('pf')/100;
+  const decl=$('decl').checked?15:0;
+  const me=$('who').value==='me';
+  const base=costSAR+profitSAR+(me?decl/qty:0);
+  const den=1-(me?t:0)-pf;
+  const raw=den>0?base/den:0;
+  const st=+$('rnd').value;
+  const P=Math.ceil(raw/st)*st;
+  const tax=me?P*t:0,fee=P*pf,declP=me?decl/qty:0;
+  const realProfit=P-costSAR-tax-fee-declP;
+  const custPays=me?0:P*qty*t+decl;
+  $('oP').textContent=f(P);
+  $('oPr').textContent=f(realProfit*rate);
+  $('oT').textContent=f(P*qty);
+  const parts=[
+    ['المنتج والتغليف',goodsEGP/rate],
+    ['الشحن',shipPer/rate],
+    ['ضريبة وجمارك',tax+declP],
+    ['رسوم التحويل',fee],
+    ['مكسبك',realProfit,1]
+  ].filter(p=>p[1]>0.004||p[2]);
+  const mx=Math.max(...parts.map(p=>Math.abs(p[1])),0.01);
+  $('bars').innerHTML=parts.map(([l,x,p])=>`<div class="row${p?' p':''}"><span>${l}</span><div class="tr"><div style="width:${Math.max(0,x)/mx*100}%"></div></div><b>${f(x,1)}</b></div>`).join('');
+  const shipShare=P?shipPer/rate/P*100:0;
+  const N=[];
+  N.push(`الشحن محسوب على ${f(w,2)} كيلو للأوردر كله، يعني ${f(shipPer)} جنيه للقطعة.`);
+  if(!me&&custPays>0)N.push(`الزبون هيدفع عند الاستلام حوالي <b>${f(custPays)} ريال</b> ضريبة${decl?' ورسم بيان':''} على الأوردر. قوليله ده من الأول.`);
+  if(declP>0&&P&&declP/P>0.1)N.push(`<span class="warn">رسم البيان (15 ريال) بيتحسب على الطرد كله، فبيعمل ${f(declP)} ريال على القطعة. كل ما تزوّدي القطع في الأوردر بيقل.</span>`);
+  if(shipShare>35)N.push(`<span class="warn">الشحن بياكل ${f(shipShare)}% من السعر. جربي تزوّدي عدد القطع في الأوردر أو تشحني بري.</span>`);
+  if(realProfit<0)N.push('<span class="warn">إنتي خسرانة في السعر ده. زوّدي نسبة المكسب.</span>');
+  if(den<=0)N.push('<span class="warn">النسب اللي كتبتيها كبيرة أوي ومينفعش يطلع منها سعر.</span>');
+  $('notes').innerHTML=N.map(x=>`<p>${x}</p>`).join('');
+  sum=`سعر القطعة: ${f(P)} ريال\nعدد القطع: ${qty}\nإجمالي الأوردر: ${f(P*qty)} ريال\nمكسبي في القطعة: ${f(realProfit*rate)} جنيه\nالضريبة: ${me?'داخلة في السعر':'على الزبون عند الاستلام (حوالي '+f(custPays)+' ريال)'}`;
+  try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value]))))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(i=>{if(i in s){const e=$(i);if(e.type==='checkbox')e.checked=s[i];else e.value=s[i]}})}catch(e){}
+$('meth').addEventListener('change',()=>{if($('meth').value)$('kg').value=$('meth').value;calc()});
+$('ctry').addEventListener('change',()=>{$('vat').value=$('ctry').value;calc()});
+$('f').addEventListener('input',calc);
+$('f').addEventListener('change',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sum);$('msg').textContent='اتنسخ.'}catch(e){$('msg').textContent='النسخ مش شغال هنا، انسخي الأرقام من فوق.'}});
+$('rs').addEventListener('click',()=>{ids.forEach(i=>{const e=$(i);if(e.type==='checkbox')e.checked=defs[i];else e.value=defs[i]});calc();$('msg').textContent='رجعت للأرقام الأصلية.'});
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
