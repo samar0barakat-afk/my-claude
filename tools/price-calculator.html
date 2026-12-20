@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة سعر الشحن للخليج</title>
-<meta name="claude:search" content="حاسبة تسعير بالعربي لمنتجات بتتشحن من مصر للسعودية ودول الخليج. بتدخل تمن المنتج بالجنيه والوزن وسعر الشحن للكيلو وسعر الصرف ونسبة المكسب، وتطلعلك سعر البيع المقترح بالريال وتفصيل التكلفة كأعمدة. Pricing calculator, landed cost and margin calculator for cross-border shipping.">
+<meta name="claude:search" content="حاسبة تسعير بالعربي لمنتجات بتتشحن من مصر للسعودية ودول الخليج. بتدخل تمن المنتج بالجنيه والوزن وسعر الشحن للكيلو وسعر الصرف ونسبة المكسب أو رسوم الخدمة، وتطلعلك سعر البيع المقترح بالريال وتفصيل التكلفة كأعمدة. Pricing calculator, landed cost and margin calculator for cross-border shipping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Outfit:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -102,7 +102,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </fieldset>
 
 <fieldset><legend>المكسب</legend><div class="g">
-<label for="mg">نسبة المكسب %<i>من إجمالي التكلفة</i><input id="mg" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+<label for="pm">طريقة المكسب<select id="pm">
+<option value="fee">رسوم خدمة (بيرسونال شوبر)</option>
+<option value="mg">نسبة مكسب على التكلفة</option>
+</select></label>
+<label for="sf">رسوم الخدمة %<i>من سعر المنتج</i><input id="sf" type="number" inputmode="decimal" min="0" step="any" value="15"></label>
+<label for="smin">أقل رسوم للطلب<i>بالريال</i><input id="smin" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
+<label for="mg">نسبة المكسب %<i>من إجمالي التكلفة، لو اخترتي نسبة مكسب</i><input id="mg" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
 <label for="pf">رسوم التحويل %<i>لو فيه رسوم على استلام الفلوس</i><input id="pf" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
 <label for="rnd">تقريب السعر<select id="rnd">
 <option value="1">لأقرب ريال</option>
@@ -122,13 +128,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </div></main>
 
 <footer class="band"><div class="wrap">
-الأرقام اللي في الصفحة أول ما تفتح مثال (بيجامة قطن). أسعار الشحن تقريبية من مواقع شركات شحن، وحكاية الإعفاء الجمركي في السعودية متضاربة. اتأكدي بعرض سعر مكتوب ومن شركة الشحن قبل ما تثبتي أسعارك.
+الأرقام اللي في الصفحة أول ما تفتح مثال (بيجامة قطن). رسوم الخدمة 15% وحد أدنى 25 ريال اقتراح للبداية، مش رقم من السوق. أسعار الشحن تقريبية من مواقع شركات شحن، وحكاية الإعفاء الجمركي في السعودية متضاربة. اتأكدي بعرض سعر مكتوب ومن شركة الشحن قبل ما تثبتي أسعارك.
 </div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-const ids=['cost','pack','wt','qty','meth','kg','minw','loc','rate','ctry','vat','who','duty','decl','mg','pf','rnd'];
+const ids=['cost','pack','wt','qty','meth','kg','minw','loc','rate','ctry','vat','who','duty','decl','mg','pf','rnd','pm','sf','smin'];
 const KEY='gulf-price-calc-v1';
 const defs={};ids.forEach(i=>{const e=$(i);defs[i]=e.type==='checkbox'?e.checked:e.value});
 const n=i=>{const x=parseFloat($(i).value);return isFinite(x)&&x>0?x:0};
@@ -141,7 +147,9 @@ function calc(){
   const goodsEGP=n('cost')+n('pack');
   const shipPer=shipEGP/qty;
   const costSAR=(goodsEGP+shipPer)/rate;
-  const profitSAR=costSAR*n('mg')/100;
+  const fee$=$('pm').value==='fee';
+  const profitSAR=fee$?Math.max(goodsEGP/rate*qty*n('sf')/100,n('smin'))/qty:costSAR*n('mg')/100;
+  ['sf','smin'].forEach(i=>$(i).closest('label').style.opacity=fee$?1:.45);$('mg').closest('label').style.opacity=fee$?.45:1;
   const v=n('vat')/100,du=$('duty').checked?0.05:0,t=du+v*(1+du),pf=n('pf')/100;
   const decl=$('decl').checked?15:0;
   const me=$('who').value==='me';
@@ -161,7 +169,7 @@ function calc(){
     ['الشحن',shipPer/rate],
     ['ضريبة وجمارك',tax+declP],
     ['رسوم التحويل',fee],
-    ['مكسبك',realProfit,1]
+    [fee$?'رسوم خدمتك (مكسبك)':'مكسبك',realProfit,1]
   ].filter(p=>p[1]>0.004||p[2]);
   const mx=Math.max(...parts.map(p=>Math.abs(p[1])),0.01);
   $('bars').innerHTML=parts.map(([l,x,p])=>`<div class="row${p?' p':''}"><span>${l}</span><div class="tr"><div style="width:${Math.max(0,x)/mx*100}%"></div></div><b>${f(x,1)}</b></div>`).join('');

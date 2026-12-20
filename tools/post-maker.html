@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع البوستات</title>
+<meta name="claude:search" content="صانع بوستات وستوريهات لإنستجرام بقالب ثابت لأكونت بيرسونال شوبر من مصر للخليج. بترفع صورة المنتج وتكتب اسمه وسعره، أو تختار نص جاهز زي كيف تطلب وما نشحنه، والصفحة ترسم صورة جاهزة للنشر بإطار وألوان البراند. Instagram post template generator, story and highlight cover maker.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#0c1f25);--tx:light-dark(#14262b,#eef3f1);--mut:light-dark(#4d5f63,#a9bcbf);--fld:light-dark(#ffffff,#13303a);--line:light-dark(#e6d9bf,#24474f);--org:#e07a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font:600 clamp(30px,5vw,44px)/1.1 "Reem Kufi","IBM Plex Sans Arabic",sans-serif;margin:0 0 6px;color:light-dark(#0f4c5c,#f2e3c6)}
+.sub{color:var(--mut);margin:0 0 16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:700}
+input,select,textarea{width:100%;margin-top:4px;font:16px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--fld);color:var(--tx)}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus{outline:3px solid var(--org);outline-offset:1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+button{font:700 15px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:var(--fld);color:var(--tx);cursor:pointer}
+button[aria-pressed=true]{background:#0f4c5c;color:#f2e3c6;border-color:#0f4c5c}
+.box{display:grid;gap:12px;margin-bottom:12px}
+[hidden]{display:none!important}
+.pre{display:flex;gap:8px;flex-wrap:wrap}
+.pv{position:sticky;top:12px}
+@media(max-width:820px){.pv{position:static}}
+.pv img{display:block;width:100%;max-width:520px;margin:0 auto;border-radius:6px;box-shadow:0 10px 30px rgb(0 0 0/.18);-webkit-touch-callout:default}
+.how{background:var(--fld);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;margin:12px auto 0;max-width:520px}
+.how p{margin:0 0 4px}.how p:last-child{margin:0}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<div>
+<h1>صانع البوستات</h1>
+<p class="sub">قالب ثابت بإطار وألوان البراند بتاعك. املي البيانات والصورة هتظهر جاهزة.</p>
+
+<div class="tabs" role="group" aria-label="نوع التصميم">
+<button type="button" id="tP" aria-pressed="true">بوست منتج</button>
+<button type="button" id="tT" aria-pressed="false">بوست أو ستوري نص</button>
+</div>
+
+<div class="box g">
+<label for="bn">اسم الأكونت<input id="bn" value="سوق مصر المفتوح"></label>
+<label for="wa">رقم الواتساب<input id="wa" inputmode="tel" value="+20 10 0000 0000"></label>
+<label for="sz">المقاس<select id="sz"><option value="1350">بوست (1080×1350)</option><option value="1920">ستوري (1080×1920)</option><option value="1080">مربع / غلاف هايلايت (1080×1080)</option></select></label>
+<label for="pal">الألوان<select id="pal"><option value="0">رملي ونيلي</option><option value="1">نيلي غامق</option><option value="2">ليلي ودهبي</option></select></label>
+</div>
+
+<div class="box" id="bP">
+<label for="ph">صورة المنتج<input id="ph" type="file" accept="image/*"></label>
+<div class="g">
+<label for="nm">اسم المنتج<input id="nm" value="طقم بيجامة قطن مصري"></label>
+<label for="dt">سطر تفاصيل<input id="dt" value="قطن 100% • كل المقاسات"></label>
+<label for="pr">السعر<input id="pr" inputmode="decimal" value="95"></label>
+<label for="cur">العملة<select id="cur"><option>ريال</option><option>درهم</option><option>دينار</option><option value="">من غير سعر</option></select></label>
+</div>
+</div>
+
+<div class="box" id="bT" hidden>
+<div class="pre" role="group" aria-label="نصوص جاهزة">
+<button type="button" data-p="0">كيف تطلب</button>
+<button type="button" data-p="1">ما نشحنه</button>
+<button type="button" data-p="2">الأسعار</button>
+<button type="button" data-p="3">شحنة الأسبوع</button>
+</div>
+<label for="tt">العنوان<input id="tt" value="كيف تطلب؟"></label>
+<label for="tl">السطور (كل سطر لوحده)<textarea id="tl">أرسل صورة المنتج أو رابطه
+نرسل لك عرض السعر شامل الشحن
+تحوّل المبلغ ونبدأ الشراء
+نصوّر لك المنتج قبل الشحن
+يوصلك لين الباب خلال 7 إلى 14 يوم</textarea></label>
+</div>
+</div>
+
+<div class="pv">
+<img id="out" alt="معاينة البوست">
+<div class="how">
+<p><b>عشان تحفظي الصورة:</b> اضغطي على الصورة ضغطة طويلة واختاري "حفظ الصورة". لو مظهرتش القايمة، خدي سكرين شوت.</p>
+<p>الصورة الأولى مثال، ارفعي صورة منتجك.</p>
+</div>
+</div>
+</div></main>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const cv=$('cv'),x=cv.getContext('2d');
+const PAL=[
+ {bg:'#f2e3c6',fr:'#0f4c5c',tx:'#14262b',acc:'#e07a1f',acTx:'#1b1206',bar:'#0f4c5c',barTx:'#f2e3c6',mut:'#4d5f63'},
+ {bg:'#0f4c5c',fr:'#f2e3c6',tx:'#f7efe0',acc:'#e07a1f',acTx:'#1b1206',bar:'#f2e3c6',barTx:'#0f4c5c',mut:'#cfe0e0'},
+ {bg:'#14262b',fr:'#d9a441',tx:'#f7efe0',acc:'#d9a441',acTx:'#14262b',bar:'#d9a441',barTx:'#14262b',mut:'#b8c4c2'}
+];
+const PRE=[
+ ['كيف تطلب؟','أرسل صورة المنتج أو رابطه\nنرسل لك عرض السعر شامل الشحن\nتحوّل المبلغ ونبدأ الشراء\nنصوّر لك المنتج قبل الشحن\nيوصلك لين الباب خلال 7 إلى 14 يوم'],
+ ['ما نشحنه','أدوية ومكملات\nأكل بيتي أو غير مغلّف\nكريمات ومستحضرات تجميل\nعطور وأي شي فيه كحول\nماركات مقلدة\nآثار أو قطع قديمة\nذهب ونقود'],
+ ['الأسعار','سعر المنتج زي ما هو في المحل\nرسوم خدمة 15% (أقل شي 25 ريال)\nالشحن حسب الوزن\nضريبة القيمة المضافة حسب بلدك\nالدفع كامل قبل الشراء'],
+ ['شحنة الأسبوع','آخر موعد للطلبات: الخميس\nالشحن: يوم السبت\nالوصول: من 7 إلى 14 يوم\nاحجز طلبك من الحين']
+];
+let mode='p',photo=null;
+const K='ps-post-v1',ids=['bn','wa','sz','pal','nm','dt','pr','cur','tt','tl'];
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s){ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});if(s.mode)mode=s.mode}}catch(e){}
+
+function rr(X,Y,W,H,r){x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H)}
+function wrap(t,max){const w=t.split(/\s+/),L=[];let l='';for(const p of w){const s=l?l+' '+p:p;if(x.measureText(s).width>max&&l){L.push(l);l=p}else l=s}if(l)L.push(l);return L}
+function diamond(cx,cy,s,c){x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-s);x.lineTo(cx+s,cy);x.lineTo(cx,cy+s);x.lineTo(cx-s,cy);x.closePath();x.fill()}
+function frame(P,W,H){
+ x.fillStyle=P.bg;x.fillRect(0,0,W,H);
+ x.strokeStyle=P.fr;x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);
+ x.lineWidth=2;x.strokeRect(52,52,W-104,H-104);
+ [[44,44],[W-44,44],[44,H-44],[W-44,H-44]].forEach(([a,b])=>diamond(a,b,22,P.fr));
+}
+function head(P,W,y){
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+ x.fillStyle=P.fr;x.font='600 76px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';
+ x.fillText($('bn').value.trim()||' ',W/2,y);
+ x.font='400 30px "IBM Plex Sans Arabic",sans-serif';x.fillStyle=P.mut;
+ x.fillText('من مصر لين باب بيتك',W/2,y+62);
+ diamond(W/2-250,y+62,8,P.acc);diamond(W/2+250,y+62,8,P.acc);
+}
+function foot(P,W,H){
+ const h=110,y=H-52-h;
+ x.fillStyle=P.bar;x.fillRect(52,y,W-104,h);
+ x.fillStyle=P.barTx;x.textAlign='center';x.textBaseline='middle';
+ x.font='700 34px "IBM Plex Sans Arabic",sans-serif';
+ x.fillText('اطلب أي شي من مصر • واتساب',W/2,y+38);
+ x.direction='ltr';x.font='700 34px "IBM Plex Sans Arabic",sans-serif';x.fillText($('wa').value.trim(),W/2,y+80);x.direction='rtl';
+ return y;
+}
+function sample(P,X,Y,W,H){
+ const g=x.createLinearGradient(X,Y,X,Y+H);g.addColorStop(0,'#d9e7ea');g.addColorStop(1,'#b7ccd1');x.fillStyle=g;x.fillRect(X,Y,W,H);
+ const cx=X+W/2,cy=Y+H/2+20,s=Math.min(W,H)/2.6;
+ x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.ellipse(cx,cy+s*.95,s*1.1,s*.16,0,0,7);x.fill();
+ [['#5b8fa3','#4a7a8c'],['#e9dfcc','#d6c8ae'],['#c96f3b','#a85a2e']].forEach(([a,b],i)=>{const yy=cy+s*.5-i*s*.42;x.fillStyle=a;rr(cx-s,yy-s*.36,s*2,s*.4,16);x.fill();x.fillStyle=b;x.fillRect(cx-s+20,yy-s*.06,s*2-40,6)});
+ x.fillStyle='#0f4c5c';x.font='700 30px "IBM Plex Sans Arabic",sans-serif';x.textAlign='center';x.fillText('مثال، ارفعي صورة منتجك',cx,Y+50);
+}
+function product(P,W,H){
+ frame(P,W,H);
+ const top=H>=1920?190:H>=1350?150:130;head(P,W,top);
+ const fy=foot(P,W,H);
+ const sq=H===1080;
+ const nameH=sq?150:H>=1920?330:250;
+ const py=top+120,ph=fy-30-nameH-py,pw=W-220,px=110;
+ x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=30;x.shadowOffsetY=12;x.fillStyle='#fff';rr(px,py,pw,ph,22);x.fill();x.restore();
+ x.save();rr(px+12,py+12,pw-24,ph-24,14);x.clip();
+ if(photo){const r=Math.max((pw-24)/photo.width,(ph-24)/photo.height),w=photo.width*r,h=photo.height*r;x.drawImage(photo,px+12+(pw-24-w)/2,py+12+(ph-24-h)/2,w,h)}else sample(P,px+12,py+12,pw-24,ph-24);
+ x.restore();
+ x.strokeStyle=P.fr;x.lineWidth=4;rr(px,py,pw,ph,22);x.stroke();
+ const pr=$('pr').value.trim(),cur=$('cur').value;
+ if(pr&&cur){x.font='700 52px "IBM Plex Sans Arabic",sans-serif';const t=pr+' '+cur,tw=x.measureText(t).width+70;
+  x.fillStyle=P.acc;rr(px+pw-tw-24,py+ph-60,tw,96,48);x.fill();x.fillStyle=P.acTx;x.textAlign='center';x.fillText(t,px+pw-24-tw/2,py+ph-10)}
+ let y=py+ph+(sq?60:80);
+ x.fillStyle=P.tx;x.textAlign='center';x.font=`700 ${sq?50:60}px "IBM Plex Sans Arabic",sans-serif`;
+ wrap($('nm').value.trim(),W-240).slice(0,2).forEach(l=>{x.fillText(l,W/2,y);y+=sq?60:72});
+ x.font='400 36px "IBM Plex Sans Arabic",sans-serif';x.fillStyle=P.mut;
+ const d=$('dt').value.trim();if(d)x.fillText(wrap(d,W-240)[0],W/2,y+4);
+}
+function text(P,W,H){
+ frame(P,W,H);
+ const sq=H===1080,top=H>=1920?190:sq?120:150;
+ if(!sq)head(P,W,top);
+ const fy=sq?H-60:foot(P,W,H);
+ const t=$('tt').value.trim(),L=$('tl').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle=P.acc;
+ if(sq){x.font='600 150px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';const T=wrap(t,W-200).slice(0,2);let y=H/2-(T.length-1)*85;T.forEach(l=>{x.fillText(l,W/2,y);y+=170});return}
+ x.font='600 96px "Reem Kufi","IBM Plex Sans Arabic",sans-serif';
+ let y=top+230;wrap(t,W-200).slice(0,2).forEach(l=>{x.fillText(l,W/2,y);y+=110});
+ diamond(W/2,y-20,12,P.fr);
+ const avail=fy-40-(y+40),fs=Math.max(32,Math.min(H>=1920?64:52,avail/Math.max(L.length,1)/2.1));
+ x.font=`700 ${fs}px "IBM Plex Sans Arabic",sans-serif`;
+ const rows=[];L.forEach(l=>wrap(l,W-300).forEach((s,i)=>rows.push([s,i===0])));
+ const lh=fs*1.75,start=y+40+Math.max(0,(avail-rows.length*lh)/2);
+ x.textAlign='right';
+ rows.forEach(([s,first],i)=>{const yy=start+i*lh+lh/2;if(first)diamond(W-150,yy,10,P.acc);x.fillStyle=P.tx;x.fillText(s,W-180,yy)});
+}
+let raf;
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+ const H=+$('sz').value,W=1080;cv.width=W;cv.height=H;
+ const P=PAL[+$('pal').value]||PAL[0];
+ x.direction='rtl';
+ (mode==='p'?product:text)(P,W,H);
+ $('out').src=cv.toDataURL('image/jpeg',.92);
+ try{const s=Object.fromEntries(ids.map(i=>[i,$(i).value]));s.mode=mode;localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+})}
+function setMode(m){mode=m;$('tP').setAttribute('aria-pressed',m==='p');$('tT').setAttribute('aria-pressed',m==='t');$('bP').hidden=m!=='p';$('bT').hidden=m!=='t';draw()}
+$('tP').addEventListener('click',()=>setMode('p'));
+$('tT').addEventListener('click',()=>setMode('t'));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const[p,q]=PRE[+b.dataset.p];$('tt').value=p;$('tl').value=q;draw()}));
+$('ph').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{photo=i;draw()};i.src=u});
+document.addEventListener('input',e=>{if(e.target.id!=='ph')draw()});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')draw()});
+Promise.all(['600 76px "Reem Kufi"','700 40px "IBM Plex Sans Arabic"','400 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f,'ابت'))).catch(()=>{}).then(()=>setMode(mode));
+setMode(mode);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
