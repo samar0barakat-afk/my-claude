@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Local addition (not upstream): run the skill without pip install, using the ffmpeg-skill installed next to it.
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export AUDIO_PRODUCTION_FFMPEG_SKILL_DIR="${AUDIO_PRODUCTION_FFMPEG_SKILL_DIR:-$here/../ffmpeg-skill}"
+export PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m audio_production.cli "$@"
