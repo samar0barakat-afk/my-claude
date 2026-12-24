@@ -1,12 +1,12 @@
 const fs=require('fs'),{spawn}=require('child_process'),{chromium}=require('playwright');
-const b=f=>'data:font/woff2;base64,'+fs.readFileSync(f).toString('base64');
-let css='';for(const w of[700,900]){css+=`@font-face{font-family:Cairo;font-weight:${w};src:url(${b(`cairo-arabic-${w}-normal.woff2`)});unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}@font-face{font-family:Cairo;font-weight:${w};src:url(${b(`cairo-latin-${w}-normal.woff2`)});unicode-range:U+0000-00FF,U+2026}`}
-const html=`<style>${css}</style><canvas id=v width=1920 height=1080></canvas><script>${fs.readFileSync('scenes.js','utf8')}</script>`;
-(async()=>{const br=await chromium.launch(),pg=await br.newPage();pg.on('pageerror',e=>console.error('ERR',e.message));await pg.setContent(html);await pg.evaluate('init()');
-const m=process.argv[2];
-if(m=='stills'){fs.mkdirSync('st',{recursive:true});const ts=process.argv[3].split(',').map(Number);let i=0;for(const t of ts)fs.writeFileSync(`st/${String(i++).padStart(3,'0')}.jpg`,Buffer.from(await pg.evaluate(t=>shot(t,.85),t),'base64'))}
-else if(m=='thumb')fs.writeFileSync('thumb.png',Buffer.from(await pg.evaluate('tshot()'),'base64'));
-else{const a=+process.argv[3],z=+process.argv[4],o=process.argv[5],ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','25','-c:v','mjpeg','-i','-','-vf','format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','18','-threads','1',o],{stdio:['pipe','inherit','inherit']});
-const t0=Date.now();for(let f=a;f<z;f++){const ok=ff.stdin.write(Buffer.from(await pg.evaluate(t=>shot(t,.93),f/25),'base64'));if(!ok)await new Promise(r=>ff.stdin.once('drain',r))}
-ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log(o,((Date.now()-t0)/1000).toFixed(0)+'s')}
+const f64=(f,m)=>`data:${m};base64,`+fs.readFileSync(f).toString('base64');let css='';
+const U={arabic:'U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E',latin:'U+0000-00FF,U+2026,U+2066-2069'};
+for(const s in U){for(const w of[500,700])css+=`@font-face{font-family:Kufi;font-weight:${w};src:url(${f64(`reem-kufi-${s}-${w}-normal.woff2`,'font/woff2')});unicode-range:${U[s]}}`;css+=`@font-face{font-family:Cairo;font-weight:700;src:url(${f64(`cairo-${s}-700-normal.woff2`,'font/woff2')});unicode-range:${U[s]}}`}
+const imgs=[...fs.readdirSync('g').filter(x=>x!='rec_src.jpg').map(x=>[x.slice(0,-4),'g/'+x,'image/jpeg']),['chair','chair.png','image/png'],['girl','girl2.png','image/png'],['reelL','reelL.png','image/png'],['reelR','reelR.png','image/png']].map(([n,p,m])=>`<img id="i_${n}" src="${f64(p,m)}" style="display:none">`).join('');
+const J=x=>fs.readFileSync(x,'utf8');fs.writeFileSync(`page${process.pid}.html`,`<meta charset=utf8><style>${css}</style>${imgs}<canvas id=v width=1920 height=1080></canvas><script>const ENV=${J('env.json')},SUBS=${J('subs.json')},CRD=${J('credits.json')};${J('scenes.js')}</script>`);
+(async()=>{const br=await chromium.launch(),pg=await br.newPage();pg.on('pageerror',e=>console.error('ERR',e.message));await pg.goto('file://'+process.cwd()+`/page${process.pid}.html`);fs.unlinkSync(`page${process.pid}.html`);await pg.evaluate('init()');const m=process.argv[2];
+if(m=='stills'){const d=process.argv[4]||'st';fs.mkdirSync(d,{recursive:true});const t0=Date.now();const ts=process.argv[3].split(',').map(Number);for(const t of ts)fs.writeFileSync(`${d}/${t.toFixed(2).padStart(6,'0')}.jpg`,Buffer.from(await pg.evaluate(t=>shot(t,.88),t),'base64'));console.log((Date.now()-t0)/ts.length,'ms/frame')}
+else if(m=='eval')console.log(JSON.stringify(await pg.evaluate(process.argv[3])));
+else{const a=+process.argv[3],z=+process.argv[4],o=process.argv[5],ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','25','-c:v','mjpeg','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','19','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-threads','1',o],{stdio:['pipe','inherit','inherit']});
+const t0=Date.now();for(let f=a;f<z;f++){if(!ff.stdin.write(Buffer.from(await pg.evaluate(t=>shot(t,.92),f/25),'base64')))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log(o,((Date.now()-t0)/1000).toFixed(0)+'s')}
 await br.close()})()

@@ -27,11 +27,14 @@
 4:17 وبعدين نفحص
 5:57 رأيكم إيه؟
 
-كل المشاهد رسومات تخيلية، مش صور حقيقية.
+الصور توضيحية ومش من البيت نفسه. مشاهد الكرسي وظل البنت تخيلية.
 
 المصادر:
 https://psi-encyclopedia.spr.ac.uk/articles/enfield-poltergeist/
 https://en.wikipedia.org/wiki/Enfield_poltergeist
+
+الصور من Wikimedia Commons، ومتعدلة في الألوان والقص:
+Patrick Fitzgerald (CC BY 2.0)، musicalwds (CC BY-SA 2.0)، Adammoore426 (CC BY-SA 4.0)، Joseph Paquette (CC BY 2.0)، daryl_mitchell (CC BY-SA 2.0)، Shixart1985 (CC BY 2.0)، Henry Söderlund (CC BY 2.0)، Fallaner (CC BY-SA 4.0)، Wilfredo Rodríguez (CC0)، Wendelin Jacober (CC0)، Jennifer Balaco (CC BY 2.0)، Zlois (CC BY-SA 3.0 de)، thelittleone417 (CC BY-SA 2.0)، Wasted Time R (CC BY-SA 3.0)، Martin Addison (CC BY-SA 2.0)، Giuseppe Milo (CC BY 2.0)، Raphael Panhuber (CC BY-SA 2.0)، Thomas's Pics (CC BY 2.0)، Loco Steve (CC BY-SA 2.0)، madras91 (CC BY 2.0)، StockyPics (CC0)، Huhu (ملكية عامة)، Richard Ash (CC BY-SA 2.0)، Neil Owen (CC BY-SA 2.0)، Rjs2004isawesome (CC BY-SA 4.0)، Christoph Michels (CC BY-SA 3.0)، Niels Persson / Anselm Rapp (CC BY-SA 3.0 de)، Amitbalani (CC0)، Jonathan Haeber (CC BY 2.0)، angrylambie1 (CC BY 2.0)
 
 #ورا_البيبان #قصص_رعب #إنفيلد
 ```
