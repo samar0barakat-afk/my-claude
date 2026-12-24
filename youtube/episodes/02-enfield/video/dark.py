@@ -22,7 +22,7 @@ for tt,f,g in(ev["bells"] if V=="A" else []):
     q=np.arange(5*SR)/SR;x=sum(a*np.sin(2*np.pi*f*h*q)*np.exp(-q/d) for h,a,d in((1,1,1.5),(1.003,.35,1.9),(3.98,.16,.5),(9.2,.04,.12)))*np.minimum(q/.012,1);i=int((tt-T0)*SR);p=r.uniform(.3,.7)
     bell[i:i+len(x),0]+=x*g*(1-p);bell[i:i+len(x),1]+=x*g*p
 bell=bell[:N];wet=np.stack([fftconvolve(bell[:,c],ir[:,c])[:N] for c in(0,1)],1);bell=.45*bell+.8*wet
-v=np.load("../v2/v.npy")[int(T0*SR):int(T1*SR)].astype(float);sf=np.load("../v2/sfx_only.npy")[int(T0*SR):int(T1*SR)].astype(float)
+v=np.load("v.npy")[int(T0*SR):int(T1*SR)].astype(float);sf=np.load("sfx_only.npy")[int(T0*SR):int(T1*SR)].astype(float)
 # level: steady and low while she talks; no jumping up in short pauses
 e=np.sqrt(np.maximum.reduceat(v**2,np.arange(0,N,480)));act=(e>.03).astype(float);h=gaussian_filter1d(maximum_filter1d(act,230),45);h=np.interp(np.arange(N),np.arange(len(h))*480,h)
 g=10**((-26-8*h+(2 if V=="B" else 0))/20)

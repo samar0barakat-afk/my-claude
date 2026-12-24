@@ -1,6 +1,6 @@
 # place the bells in the speaker's own pauses; swells lead into chapters; silence before key lines
 import json,random
-S=[(a,b) for a,b,_ in json.load(open("../v2/subs.json"))];random.seed(5);E=json.load(open("dark_events.json"));old=[b for b in E["bells"] if 201.6<=b[0]<257.3]
+S=[(a,b) for a,b,_ in json.load(open("subs.json"))];random.seed(5);E=json.load(open("dark_events.json"));old=[b for b in E["bells"] if 201.6<=b[0]<257.3]
 SIL=[[23.2,23.9],[102.2,103.2],[133.4,136.4],[191.7,193.0],[213.8,214.8],[239.6,241.25],[355.3,356.8],[394.9,396.2]]
 N=[587.3,698.5,880,932.3,1046.5,1174.7,1244.5];out=[];last=-9;pi=2
 ends=[(S[i][1],S[i+1][0]) for i in range(len(S)-1)]+[(S[-1][1],396)]
