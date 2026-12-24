@@ -41,5 +41,13 @@ f=np.clip((D-np.arange(N)/SR)/.25,0,1);out*=f[:,None]
 v=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","/home/user/my-claude/youtube/episodes/02-enfield/output/enfield-final.wav","-ac","1","-ar","48000","-f","f32le","-"],capture_output=True).stdout,"<f4")[:N].astype(float)
 v=np.pad(v,(0,N-len(v)))
 vb=np.sqrt(lp(v**2,3,1).clip(0));out*=(1-.35*np.clip(vb/.06,0,1))[:,None]
+# music: follows the voice; quiet under speech, opens up in the gaps
+mu=np.load("music.npy").astype(float)[:N]
+act=np.clip(vb/.035,0,1);hold=np.maximum.reduceat(act,np.arange(0,N,480));from scipy.ndimage import maximum_filter1d,gaussian_filter1d
+hold=gaussian_filter1d(maximum_filter1d(hold,45),14);hold=np.interp(np.arange(N),np.arange(len(hold))*480+240,hold)
+UND,GAP=-28.5,-21.5
+g=10**((GAP+(UND-GAP)*hold)/20);mu=mu*g[:,None]
+c_=np.abs(mu).max(1);lim=10**(-13/20);k=np.minimum(1,lim/np.maximum(np.interp(np.arange(N),np.arange(0,N,480)+240,maximum_filter1d(np.maximum.reduceat(c_,np.arange(0,N,480)),5)),1e-9));mu*=k[:,None]
+np.save("mus_lv.npy",mu.astype("f4"));np.save("v.npy",v.astype("f4"));out+=mu
 m=out+v[:,None];p=np.abs(m).max();print("peak",20*np.log10(p),"sfx peak",20*np.log10(np.abs(out).max()))
 subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar","48000","-ac","2","-i","-","-af","alimiter=limit=0.84:level=disabled","-c:a","pcm_s24le","mix.wav"],input=m.astype("<f4").tobytes())

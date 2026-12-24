@@ -1,4 +1,4 @@
-const W=1920,H=1080;let c,G={},OFF,OF2,NZ=[];
+const W=1920,H=1080;let NOW=0,c,G={},OFF,OF2,NZ=[];
 const OR='#f0592b',CR='#f4ead6',AM='#ffb861',DK='#05070c';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},pr=(t,a,d=.6)=>ez((t-a)/d),lerp=(a,b,k)=>a+(b-a)*k;
 const wd=(t,a,b,d=.5)=>pr(t,a,d)*(1-pr(t,b-d,d));
@@ -21,7 +21,10 @@ function set(k,cx,o={}){const w=o.warm,z=lerp(1,o.z||1.08,k),wall=G[w?'wallw':'w
  R(-96,735,2112,38,w?'#1a120a':'#0a0e16');R(-96,733,2112,3,w?'rgba(255,214,150,.16)':'rgba(160,190,240,.14)');
  const lx=o.lx??960;rg(lx,430,760,w?'#8a5a24':'#4d668f',.6,'screen');c.save();c.translate(lx,935);c.scale(1,.24);rg(0,0,820,w?'#b87f3c':'#5877a8',.6,'screen');c.restore();
  const y=960;shadow(cx+10,y-22,330,60,.9);shadow(cx+190,y-38,330,40,.45);spr(w?'chairW':'chairN',cx,y,o.h||610,{r:o.r||0});c.restore()}
-function girl(x,y,h,o={}){used.push('_girl');spr('girl',x,y,h,o)}
+// shadow thrown on the wall: soft, multiplied, breathing with the lamp
+function cast(n,x,y,h,o={}){used.push('_'+n);const a=o.a??.82,k=1+.006*Math.sin(NOW*1.7),d=Math.sin(NOW*1.1)*4;c.save();c.globalCompositeOperation='multiply';spr(n+'S',x+14+d*1.6,y+10,h*1.05*k,{...o,a:a*.45});spr(n,x+d,y,h*k,{...o,a});c.restore()}
+// girl seen from behind, dark, with a thin rim of light
+function braids(x,y,h,o={}){used.push('_braids');const d=Math.sin(NOW*.9)*3;spr(o.warm?'braidsW':'braidsN',x+d,y+Math.sin(NOW*1.3)*2.5,h,o)}
 const tag='مشهد تخيلي';
 function flash(t,at,d=.45){if(t>=at&&t<at+d)A(1-(t-at)/d,()=>R(0,0,W,H,'#fff'))}
 function env(t){return ENV[Math.floor(t*100)]||0}
@@ -34,13 +37,13 @@ function stamp(s,t,at,x=1420,y=330){const k=(t-at)/.22;if(k<=0)return;A(k*2,()=>
 function vf(t){c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=5;for(const[x,y,a,b]of[[110,100,1,1],[1810,100,-1,1],[110,880,1,-1],[1810,880,-1,-1]]){c.beginPath();c.moveTo(x,y+b*90);c.lineTo(x,y);c.lineTo(x+a*130,y);c.stroke()}if(t%1<.6)rg(175,165,17,'#ff2a1a',1),c.fillStyle='#ff3b2a',c.beginPath(),c.arc(175,165,13,0,7),c.fill();c.save();c.direction='ltr';T('REC',250,167,44,{f:'Cairo',sh:0});c.restore();for(let y=0;y<H;y+=4)R(0,y,W,1,'rgba(0,0,0,.16)')}
 function kn(t){let s=0;for(const q of KN){const d=t-q;if(d>=0&&d<.35)s=Math.max(s,Math.exp(-d*14))}return s}
 const KN=[102.9,103.4,103.9,105.7,106.05,106.4,108.1,108.45,108.8,113.6,114.0,118.9,119.05,120.9,122.3,122.7,123.0];
-function lev(t,k,o={}){P(o.n||'bedw',k,{z:[1.25,1.33],x:[230,250],y:[-60,-70],...(o.m||{})});R(0,0,W,H,'rgba(3,5,12,.12)');rg(860,360,700,o.n?'#8fb4ff':'#ffd9a0',.3,'screen');0;A(.35,()=>girl(800,650+Math.sin(t*1.5)*7,600,{r:-1.0}));girl(740+k*14,590+Math.sin(t*1.5)*9,540,{r:-1.0})}
-function jump(t,i,x,y,r,at){A(pr(t,at,.25)*(i==2?1:.5),()=>girl(x,y,430,{r}))}
+function lev(t,k,o={}){P(o.n||'bedw',k,{z:[1.25,1.33],x:[230,250],y:[-60,-70],...(o.m||{})});rg(1080,330,820,o.n?'#8fb4ff':'#ffd08a',.42,'screen');cast('float',(o.x||1090)-k*14,(o.y||640)-k*16,o.h||560,{r:-.10+.02*Math.sin(t*1.2),a:.86})}
+function jump(t,i,x,y,r,at){A(pr(t,at,.25)*(i==2?1:.55),()=>cast('float',x,y,400,{r,a:i==2?.9:.7}))}
 // [start, draw(t,u,k), extra label]
 const S=[
 [0,(t,u,k)=>{P('hall',k,{z:[1.02,1.2],y:[0,40]});HD('روح إنفيلد','الحكاية اللي اتعمل عنها The Conjuring 2',pr(t,.9,.9));wave(800,150,t,.75)}],
 [4.7,(t,u,k)=>{P('alone',k,{z:[1.05,1.25],x:[0,-130],y:[0,-30]})}],
-[8.95,(t,u,k)=>{P('hall1',k,{z:[1.05,1.16]});girl(960,890,lerp(560,600,k));HD('11 سنة','',pr(u,1.6))},tag],
+[8.95,(t,u,k)=>{P('hall1',k,{z:[1.05,1.16]});braids(900,1330,lerp(900,945,k));HD('11 سنة','',pr(u,1.6))},tag],
 [13.0,(t,u,k)=>{P('win',k,{z:[2,1.8],x:[-150,-120],y:[420,380]});HD('جانيت','بنت من إنفيلد، لندن',pr(u,.2))}],
 [14.85,(t,u,k)=>{P('type',k,{z:[1.02,1.14],x:[40,-40]});HD('تقرير الشرطة','اتكتب بعد اللي شافته',pr(u,1))}],
 [18.4,(t,u,k)=>{set(k,lerp(760,1160,ez((u-.5)/1.7)));T('ومحدش جنبه',960,240,110,{col:OR,k:pr(t,20.9)})},tag],
@@ -76,8 +79,8 @@ const S=[
 [151.8,(t,u,k)=>{P('cam',k,{z:[1.03,1.15],x:[-20,30]});HD('جراهام','مصور صحفي',pr(t,152.6));flash(t,155.0)}],
 [154.0,(t,u,k)=>{P('marb2',k,{z:[1.5,1.15],x:[Math.sin(t*3)*50,Math.sin(t*3)*50],r:.12-.2*k});if(t>=155)flash(t,155.0);const h=t-156.6;if(h>0&&h<.5)R(0,0,W,H,`rgba(0,0,0,${.8*(1-h*2)})`);HD('لعب بتطير','',pr(t,154.5))}],
 [159.0,(t,u,k)=>{P('camf',k,{z:[1.05,1.22]});flash(t,161.9)}],
-[161.9,(t,u,k)=>{lev(t,k,{n:'bed'});flash(t,161.9,.6);T('مشهد تخيلي، مش الصورة الأصلية',960,150,44,{k:pr(u,.6),w:500,col:AM})},tag],
-[166.1,(t,u,k)=>{lev(166.1,k,{n:'bed',m:{z:[1.33,1.42]}});R(0,0,W,H,'rgba(3,5,12,.25)');T('لحظة... وبتعدي',1400,300,100,{col:OR,k:pr(u,.3)})},tag],
+[161.9,(t,u,k)=>{lev(t,k,{n:'bed'});flash(t,161.9,.6);T('مشهد تخيلي، مش الصورة الأصلية',1500,900,44,{k:pr(u,.6),w:500,col:AM})},tag],
+[166.1,(t,u,k)=>{lev(166.1,k,{n:'bed',m:{z:[1.33,1.42]}});R(0,0,W,H,'rgba(3,5,12,.25)');T('لحظة... وبتعدي',520,300,100,{col:OR,k:pr(u,.3)})},tag],
 [169.0,(t,u,k)=>{P('uher5',k,{z:[1.04,1.16],x:[-30,30]});HD('يسجل كل حاجة','',pr(t,170.6))}],
 [172.8,(t,u,k)=>{P('uher1',k,{z:[1.04,1.18],x:[40,-40]});HD('موريس جروس','باحث في الحاجات الغريبة',pr(u,.4))}],
 [178.1,(t,u,k)=>{P('typec',k,{z:[1.14,1.02],x:[30,-30]});HD('جاي بلايفير','كاتب',pr(t,179.8))}],
@@ -86,20 +89,20 @@ const S=[
 [191.4,(t,u,k)=>{P('cur',k,{z:[1.05,1.18],d:.45});BIG('جانيت',pr(t,193.05,.35),{size:230,y:450})}],
 [195.7,(t,u,k)=>{P('uher2',k,{z:[1.03,1.15],d:.3});const n=Math.round(180*ez((t-196.9)/1.7));T('+'+n,1480,330,240,{col:OR,k:pr(t,196.9),f:'Cairo'});T('ساعة تسجيل',1480,500,74,{k:pr(t,198.7)})}],
 [201.6,(t,u,k)=>{rec(t,k,{z0:1.1,z1:1.28});const w=t<205.2?'':t<207.6?'تصفير':t<210.8?'هوهوة':t<212.9?'زومة':'كلام';if(w)T(w,960,790,120,{col:OR,k:1})}],
-[214.8,(t,u,k)=>{rec(t,k,{z0:1.9,z1:2.05,x:1150,y:900,d:.35});HD('«اسمي بيل»','',pr(t,215.8),{x:1800,y:260})}],
+[214.8,(t,u,k)=>{P('bedw',k,{z:[1.5,1.62],x:[-330,-350],y:[190,200]});rg(1120,380,900,'#ffb866',.4,'screen');cast('man',1180,1420,lerp(1120,1230,k),{a:.88*pr(u,.3,1.2)});braids(430,1300,860,{warm:1});HD('«اسمي بيل»','',pr(t,215.8),{x:1800,y:230})},tag],
 [218.7,(t,u,k)=>{P('alone',k,{z:[1.08,1.42],x:[-60,-330],y:[0,-60]});[['نظري راح',218.85],['وجالي نزيف',219.95],['ونمت',221.8],['ومت على الكرسي',222.9]].forEach((q,i)=>T(q[0],560,230+i*130,i==3?104:80,{col:i==3?OR:CR,k:pr(t,q[1],.35)}))}],
-[226.3,(t,u,k)=>{P('bedrm',k,{z:[1.08,1.2]});girl(1000,1000,820);HD('مية... ولزق','عشان يتأكد إن الصوت مش منها',pr(t,228.6))},tag],
+[226.3,(t,u,k)=>{P('bedrm',k,{z:[1.08,1.2]});rg(1250,330,800,'#8fb4ff',.35,'screen');cast('man',1230,1520,1130,{a:.8});braids(480,1310,880);HD('مية... ولزق','عشان يتأكد إن الصوت مش منها',pr(t,228.6),{y:220})},tag],
 [232.4,(t,u,k)=>{rec(t,k,{z0:1.3,z1:1.38,d:.45});wave(480,330,t,1);T('والصوت فضل يتكلم',960,230,100,{col:OR,k:pr(t,233.4)})}],
 [235.8,(t,u,k)=>{P('radio',k,{z:[1.03,1.1]});HD('راديو في لندن','',pr(u,.5),{y:200,size:90})}],
 [238.3,(t,u,k)=>{P('radioc',k,{z:[1.03,1.18],d:.35*pr(t,240)});BIG('«ده أبويا»',pr(t,240.25,.3),{size:210,y:430})}],
 [242.2,(t,u,k)=>{P('bed',k,{z:[1.05,1.12],x:[-40,10]});HD('تيري ويلكنز','ابن بيل',pr(u,.2))}],
-[244.2,(t,u,k)=>{P('room1',k,{z:[1.04,1.18],x:[50,-30]});HD('بيل ويلكنز','كان ساكن في البيت ده بجد',pr(t,245))}],
+[244.2,(t,u,k)=>{P('wallw',k,{z:[1.04,1.14]});rg(760,420,1000,'#ffb866',.42,'screen');cast('man',lerp(700,740,k),1640,1470,{a:.88});HD('بيل ويلكنز','كان ساكن في البيت ده بجد',pr(t,245))},tag],
 [249.4,(t,u,k)=>{P('bed63',k,{z:[1.03,1.18],x:[-60,60]});BIG('1963',pr(t,250.8,.3),{x:1420,y:300,size:230})}],
 [253.4,(t,u,k)=>{P('green',k,{z:[1.1,1.16],d:.72});const q=ez((u-.3)/1.4);R(1560-1200*q,560,1200*q,5,OR);for(const[x,z]of[[1560,1],[360,q>.98?1:0]])A(z,()=>{c.fillStyle=CR;c.beginPath();c.arc(x,562,16,0,7);c.fill()});T('1963',1560,440,110,{f:'Cairo'});T('بيل مات',1560,650,58,{w:500});T('1977',360,440,110,{f:'Cairo',k:pr(u,1.7)});T('أول ليلة',360,650,58,{w:500,k:pr(u,1.7)});T('14 سنة',960,450,150,{col:OR,k:pr(u,1.1)})}],
 [257.3,(t,u,k)=>{const q=pr(t,259.2,.8);P('hall',k,{z:[1.1,1.2]});A(q,()=>P('hallw',k,{z:[1.1,1.2]}));T('بنحكي...',960,360,150,{k:pr(u,.4)});T('وبعدين بنفحص',960,570,170,{col:OR,k:pr(t,259.3)})}],
 [261.6,(t,u,k)=>{P('door',k,{z:[1.03,1.22]});HD('حاجة خبيتها عليكم','',pr(t,262.6),{size:92,y:180})}],
 [265.6,(t,u,k)=>{P('bedrmw',k,{z:[1.05,1.1]});vf(t)}],
-[269.7,(t,u,k)=>{P('bedrmw',k,{z:[1.25,1.32],x:[-120,-120]});girl(1060,1040,880);vf(t);HD('بتتني المعالق بإيديها','والكاميرا شغالة',pr(t,271.2),{x:1690,y:230,size:78})},tag],
+[269.7,(t,u,k)=>{P('bedrmw',k,{z:[1.25,1.32],x:[-120,-120]});braids(820,1330,900,{warm:1});vf(t);HD('بتتني المعالق بإيديها','والكاميرا شغالة',pr(t,271.2),{x:1690,y:230,size:78})},tag],
 [276.2,(t,u,k)=>{P('cur',k,{z:[1.03,1.2],d:.35});T('جانيت اعترفت',960,270,140,{col:OR,k:pr(u,.2)});T('«فبركنا مرة ولا اتنين»',960,480,96,{k:pr(t,278.3)});T('وكانوا بيقفشوهم كل مرة',960,640,70,{k:pr(t,283.3),w:500,col:AM})}],
 [286.3,(t,u,k)=>{P('wallw',k,{z:[1.03,1.12],d:.45});const q=pr(t,289.2,.7);c.lineWidth=46;c.strokeStyle='rgba(244,234,214,.22)';c.beginPath();c.arc(600,480,250,0,7);c.stroke();c.strokeStyle=OR;c.beginPath();c.arc(600,480,250,-Math.PI/2,-Math.PI/2+Math.PI*.04*q);c.stroke();T('2%',600,490,170,{f:'Cairo',k:q,col:OR});T('اتفبرك',1350,360,110,{k:q});T('والباقي حصل بجد',1350,560,84,{k:pr(t,291),col:AM});T('ده كلامها هي',1350,670,54,{k:pr(t,291.9),w:500})}],
 [293.8,(t,u,k)=>{panels(t,[293.9,294.1,294.3,294.5],{t0:293.8,warm:1});T('نفحصهم واحدة واحدة',960,190,100,{k:pr(u,.3),col:OR})}],
@@ -118,7 +121,7 @@ const S=[
 [357.7,(t,u,k)=>{P('win',k,{z:[1.8,2],x:[-120,-150],y:[380,420],d:.55*pr(t,359.6,.8)});HD('أكتر من سنة','وبعدين هدي',pr(u,.3))}],
 [360.8,(t,u,k)=>{P('proj',k,{z:[1.18,1.04],d:.15});A(.10+.06*Math.sin(t*37),()=>R(0,0,W,H,'#ffe2ad'));HD('The Conjuring 2','وغيروا في الحكاية كتير',pr(t,363.3))}],
 [367.3,(t,u,k)=>{P('moon',k,{z:[1.05,1.12],d:.2});BIG('سؤالين',pr(u,.2),{size:200,y:430,x:900})}],
-[370.4,(t,u,k)=>{P('bedrmw',k,{z:[1.05,1.15],d:.25});girl(620,1000,760);HD('لو بجد...','البنات فبركوا ليه؟',pr(u,.1),{size:120})},tag],
+[370.4,(t,u,k)=>{P('bedrmw',k,{z:[1.05,1.15],d:.25});braids(640,1310,880,{warm:1});HD('لو بجد...','البنات فبركوا ليه؟',pr(u,.1),{size:120})},tag],
 [374.3,(t,u,k)=>{set(k,lerp(560,700,ez((u-1.8)/1.4)),{z:1.06});HD('لو فبركة...','الكرسي اتحرك إزاي؟',pr(u,.1),{size:120})},tag],
 [377.9,(t,u,k)=>{panels(t,[0,0,0,0],{t0:377.9});T('لسه على رأيكم؟',960,190,120,{col:OR,k:pr(u,.2)})}],
 [382.0,(t,u,k)=>{P('hallw',k,{z:[1.05,1.12],d:.6});T('اكتبوا كلمة واحدة',960,220,84,{k:pr(u,.1)});for(const[s,x,a,col]of[['بجد',1380,383.3,OR],['فبركة',540,384.1,CR]])A(pr(t,a,.35),()=>{c.strokeStyle=col;c.lineWidth=6;c.strokeRect(x-300,370,600,280);R(x-300,370,600,280,'rgba(5,7,12,.55)');T(s,x,510,160,{col})})}],
@@ -126,8 +129,8 @@ const S=[
 [389.4,(t,u,k)=>{const o=pr(t,395.0,.18);P('alone',k,{z:[1.05,1.5],x:[0,-380],y:[0,-80]});T('تصبحوا على خير',620,300,100,{k:pr(u,.2)*(1-pr(t,393.4))});T('لو عرفتوا تناموا',620,450,80,{col:OR,k:pr(t,391.2)*(1-pr(t,393.4))});A(o,()=>R(0,0,W,H,'#000'))}],
 ];
 const END=396.2;
-function draw(i,t){const en=i+1<S.length?S[i+1][0]:END,u=t-S[i][0];used=[];c.save();S[i][1](t,u,cl(u/(en-S[i][0]+.3)));c.restore();return used.slice()}
-function credit(us,lab){const m={_chair:'chair5',_girl:'man1',_rec:'uher3'},s=[...new Set(us.map(n=>m[n]||CRD.src[n]))].filter(Boolean);if(s.length>2&&s.length!=3)return'صور توضيحية: المصادر في الوصف';if(s.length==3)return(lab?lab+' | ':'')+'المصادر في الوصف';return(lab||'صورة توضيحية')+' | '+s.map(x=>'\u2066'+CRD.cr[x][0]+', '+CRD.cr[x][1]+'\u2069').join(' + ')}
+function draw(i,t){NOW=t;const en=i+1<S.length?S[i+1][0]:END,u=t-S[i][0];used=[];c.save();S[i][1](t,u,cl(u/(en-S[i][0]+.3)));c.restore();return used.slice()}
+function credit(us,lab){const m={_chair:'chair5',_braids:'j1',_man:'k1',_float:'h2',_rec:'uher3'},s=[...new Set(us.map(n=>m[n]||CRD.src[n]))].filter(Boolean);if(s.length>2&&s.length!=3)return'صور توضيحية: المصادر في الوصف';if(s.length==3)return(lab?lab+' | ':'')+'المصادر في الوصف';return(lab||'صورة توضيحية')+' | '+s.map(x=>'\u2066'+CRD.cr[x][0]+', '+CRD.cr[x][1]+'\u2069').join(' + ')}
 function frame(t){c.globalAlpha=1;c.globalCompositeOperation='source-over';let i=S.length-1;while(i>0&&S[i][0]>t)i--;const D=.3,u=t-S[i][0];R(0,0,W,H,DK);let us;const hard=[161.9,166.1].includes(S[i][0]);
  if(i>0&&u<D&&!hard){draw(i-1,t);const kc=c;c=OFF.getContext('2d');c.globalAlpha=1;R(0,0,W,H,DK);us=draw(i,t);c=kc;c.save();c.globalAlpha=ez(u/D);c.drawImage(OFF,0,0);c.restore()}else us=draw(i,t);
  // finish: dust, vignette, grain, flicker
@@ -140,8 +143,14 @@ let VG;function tint(im,rgb,b){const o=new OffscreenCanvas(im.width,im.height),x
 async function init(){c=document.getElementById('v').getContext('2d',{alpha:false});OFF=new OffscreenCanvas(W,H);OF2=new OffscreenCanvas(W,H);
  for(const e of document.querySelectorAll('img')){await e.decode();G[e.id.slice(2)]=await createImageBitmap(e)}
  G.chairN=tint(G.chair,'rgba(40,60,100,.12)','saturate(.6) brightness(1.12)');G.chairW=tint(G.chair,'rgba(120,70,20,.14)','saturate(.8) brightness(.9)');
+ for(const[n,col]of[['braidsN','#a9c4ff'],['braidsW','#ffc27a']]){const im=G.braids,o=new OffscreenCanvas(im.width,im.height),x=o.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=col;x.fillRect(0,0,o.width,o.height);x.filter='blur(5px)';x.drawImage(im,5,11,im.width-10,im.height);x.filter='blur(26px)';x.globalAlpha=.78;x.drawImage(im,14,26,im.width-28,im.height);x.globalAlpha=1;x.filter='none';
+ // a few hair strands and braid weave catching the light
+ x.lineWidth=2.6;x.strokeStyle=col;const q=o.width/860;{const g=x.createRadialGradient(455*q,70*q,5,455*q,70*q,190*q);g.addColorStop(0,col+'2e');g.addColorStop(1,col+'00');x.fillStyle=g;x.fillRect(0,0,o.width,300*q)}x.filter='blur(1.5px)';
+ for(const sx of[299,601])for(let y=262;y<430;y+=19){x.globalAlpha=.13;x.beginPath();x.moveTo((sx-13)*q,y*q);x.quadraticCurveTo(sx*q,(y+15)*q,(sx+13)*q,y*q);x.stroke()}x.globalAlpha=1;x.filter='none';G[n]=o}
+ for(const n of['man','float']){const im=G[n],o=new OffscreenCanvas(im.width+80,im.height+80),x=o.getContext('2d');x.filter='blur(16px)';x.drawImage(im,40,40);G[n+'S']=o}
  VG=new OffscreenCanvas(W,H);let x=VG.getContext('2d'),g=x.createRadialGradient(960,520,480,960,540,1180);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.58)');x.fillStyle=g;x.fillRect(0,0,W,H);g=x.createLinearGradient(0,820,0,1080);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=g;x.fillRect(0,820,W,260);
  for(let q=0;q<4;q++){const n=new OffscreenCanvas(W+300,H+300),y=n.getContext('2d'),d=y.createImageData(n.width,n.height);let s=q*7919+88172645;for(let i=0;i<d.data.length;i+=4){s^=s<<13;s^=s>>>17;s^=s<<5;const v=128+(((s>>>8)&255)+((s>>>16)&255)-255)*.42;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}y.putImageData(d,0,0);NZ.push(n)}
- await Promise.all(['700 80px Kufi','500 80px Kufi','700 80px Cairo'].map(f=>document.fonts.load(f,'ورا A1')));await document.fonts.ready}
+ await Promise.all(['700 80px Kufi','500 80px Kufi','700 80px Cairo','900 80px Cairo'].map(f=>document.fonts.load(f,'ورا A1')));await document.fonts.ready}
 async function shot(t,q){frame(t);const b=await new Promise(r=>document.getElementById('v').toBlob(r,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)}
-function thumb(){c.globalAlpha=1;P('hall',.5,{z:[1,1],x:[0,0]});R(0,0,W,H,'rgba(3,5,12,.12)');rg(520,560,760,'#ffb35a',.5,'screen');shadow(560,1010,430,70,.9);shadow(700,985,430,45,.6);spr('chairW',560,1045,900);c.drawImage(VG,0,0);const g=c.createLinearGradient(850,0,1920,0);g.addColorStop(0,'rgba(3,5,10,0)');g.addColorStop(.45,'rgba(3,5,10,.62)');R(850,0,1070,H,g);T('حصل',1400,350,300,{col:'#fff'});T('بجد؟',1400,690,340,{col:OR});return document.getElementById('v').toDataURL('image/png').split(',')[1]}
+function thumb(){NOW=0;c.globalAlpha=1;P('bedw',.5,{z:[1.75,1.75],x:[-430,-430],y:[330,330]});rg(1050,360,1150,'#ffa040',.62,'screen');cast('man',1330,1730,1690,{a:.95});c.drawImage(VG,0,0);rg(470,520,620,'#ffb050',.45,'screen');braids(480,1300,980,{warm:1});
+ for(const ps of[0,1])for(const[q,x,y,z,col]of[['مين',1370,590,240,'#fff'],['بيتكلم؟',1370,905,265,'#ffc400']]){c.save();c.direction='rtl';c.textAlign='center';c.textBaseline='middle';c.font=`900 ${z}px Cairo`;c.lineJoin='round';c.strokeStyle='rgba(0,0,0,.92)';c.lineWidth=30;c.shadowColor='#000';c.shadowBlur=40;if(!ps)c.strokeText(q,x,y);else{c.shadowBlur=0;c.fillStyle=col;c.fillText(q,x,y)}c.restore()}return document.getElementById('v').toDataURL('image/png').split(',')[1]}
