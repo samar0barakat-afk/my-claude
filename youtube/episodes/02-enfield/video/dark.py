@@ -16,7 +16,7 @@ bed=np.stack([flt(bed[:,c],32,"high") for c in(0,1)],1);bed/=bed.std()
 ir=np.stack([flt(r.normal(size=5*SR)*np.exp(-np.arange(5*SR)/SR/1.3),[250,5000],"band") for _ in(0,1)],1);ir/=np.sqrt((ir**2).sum(0))
 bell=np.zeros((N+8*SR,2));sw=np.ones(N)
 import json
-dark_events.json.load(open("ev.json"))
+ev=json.load(open("dark_events.json"))
 for tt,f,g in(ev["bells"] if V=="A" else []):
     if not T0<=tt<T1:continue
     q=np.arange(5*SR)/SR;x=sum(a*np.sin(2*np.pi*f*h*q)*np.exp(-q/d) for h,a,d in((1,1,1.5),(1.003,.35,1.9),(3.98,.16,.5),(9.2,.04,.12)))*np.minimum(q/.012,1);i=int((tt-T0)*SR);p=r.uniform(.3,.7)
@@ -31,9 +31,9 @@ cut=np.ones(N)
 for a,b in ev["silence"]:cut*=1-np.clip((t-a+.25)/.25,0,1)*np.clip((b+1.2-t)/1.2,0,1)
 bg=10**((-31-5*h)/20)
 mu=(bed*g[:,None]+bell*bg[:,None]*2.4)*cut[:,None]
-lim=.16;mu=lim*np.tanh(mu/lim)
+lim=.16;mu=.7*lim*np.tanh(mu/lim)  # .7 = 3 dB lower, as the owner asked
 fd=np.clip(np.minimum((t-T0)/.8,(T1-t)/.8),0,1)[:,None]
 import subprocess
-o=(mu+sf+v[:,None])*fd
+o=mu*fd+sf+v[:,None]
 subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar","48000","-ac","2","-i","-","-af","alimiter=limit=0.84:level=disabled",f"s{V}.wav"],input=o.astype("<f4").tobytes())
 db=lambda x:round(20*np.log10(x.std()+1e-9),1);k=h>.95;m=mu.mean(1);print(V,"voice",db(v[k]),"music under speech",db(m[k]),"music in long gaps",db(m[h<.2]) if (h<.2).any() else None,"above 100Hz under speech",db(flt(m,100,"high")[k]))
