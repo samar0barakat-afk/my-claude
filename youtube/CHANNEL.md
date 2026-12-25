@@ -42,7 +42,7 @@
 | شورت السفينة | غير محدد | على القناة |
 | ممر دياتلوف | ملفات غامضة | على القناة |
 | روح إنفيلد | ماورائيات | مرفوع **خاص**، وهينزل بعد سودر. البيانات في `publish/02-enfield.md` |
-| أطفال سودر | ملفات غامضة (القسم محتاج تأكيد) | مرفوع، وصاحبة القناة جدولت نشره العام بنفسها يوم 25 ديسمبر 2026. لسه: التأكد إنه بقى عام. البيانات في `publish/03-sodder.md` والشغل في `episodes/03-sodder/`. [السكريبت](https://claude.ai/artifact/KXuhMNgffBQvRt5H7sJNjJ) |
+| أطفال سودر | ملفات غامضة (القسم محتاج تأكيد) | **منشورة** للعامة يوم 25 ديسمبر 2026: [الفيديو](https://www.youtube.com/watch?v=I7AXOWpC-fA). البيانات في `publish/03-sodder.md` والشغل في `episodes/03-sodder/`. [السكريبت](https://claude.ai/artifact/KXuhMNgffBQvRt5H7sJNjJ) |
 | هينترقايفيك | حكايات رعب | لسه ما بدأتش |
 
 نسختين إنفيلد على الفرع `claude/beautiful-gates-dgzra5`: ‏`02-enfield.md` و`02-enfield-v2.md`.
