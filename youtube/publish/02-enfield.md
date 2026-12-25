@@ -2,7 +2,8 @@
 
 العنوان من اختيار صاحبة القناة، 24 ديسمبر 2026.
 
-اترفع بوضع خاص يوم 24 ديسمبر 2026 بموافقتها (`enfield-video-v4.mp4`): https://www.youtube.com/watch?v=E-XyHWHYNbc
+اترفع بوضع خاص يوم 25 ديسمبر 2026 بموافقتها (`enfield-video-v5.mp4`، من غير المؤثر اللي بعد آخر جملة): https://www.youtube.com/watch?v=pjetjrFcq8A
+نسخة قديمة خاصة تتمسح: https://www.youtube.com/watch?v=E-XyHWHYNbc
 لسه: الصورة المصغّرة من YouTube Studio. النشر العام محتاج موافقة منفصلة.
 
 ## العنوان

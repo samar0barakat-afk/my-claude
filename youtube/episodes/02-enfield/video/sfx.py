@@ -36,7 +36,7 @@ put(drag(1.6),132.75,-23,-.1);put(boom(),134.4,-25);put(boom(),143.0,-24)
 for t in(155.0,161.9):put(click(),t,-20)
 put(click(),23.55,-22)
 put(click(),201.9,-30);put(boom(),240.3,-22);put(boom(),193.0,-23);put(boom(),250.8,-25)
-put(boom(),289.3,-26);put(knock(50),310.6,-22);put(knock(51),326.0,-22);put(boom(),356.0,-22);put(click(),394.95,-24);put(boom(),395.0,-24)
+put(boom(),289.3,-26);put(knock(50),310.6,-22);put(knock(51),326.0,-22);put(boom(),356.0,-22);pass  # no hit after the last line: its pulsing tail sounded like a laugh
 f=np.clip((D-np.arange(N)/SR)/.25,0,1);out*=f[:,None]
 v=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","/home/user/my-claude/youtube/episodes/02-enfield/output/enfield-final.wav","-ac","1","-ar","48000","-f","f32le","-"],capture_output=True).stdout,"<f4")[:N].astype(float)
 v=np.pad(v,(0,N-len(v)))
