@@ -18,4 +18,4 @@
 - A folder without `CLAUDE.md` that is used as a project: use the `new-project` skill. The router `CLAUDE.md` stays at 25 lines or fewer, with details in `docs/*.md` (under 100 lines each).
 - "prepare handoff" writes `HANDOFF.md`; "resume" reads it. Use the `handoff` skill.
 - Heavy file scans go to the Explore subagent.
-- Work on the YouTube channel ورا البيبان: read `youtube/CHANNEL.md` first.
+- Work on the YouTube channel ورا البيبان: read `youtube/CHANNEL.md` and `youtube/STYLE.md` (the owner's choices) first, and record any new choice in `STYLE.md`.
