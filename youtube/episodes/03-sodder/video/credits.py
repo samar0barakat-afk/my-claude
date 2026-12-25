@@ -9,6 +9,7 @@ for s in sorted({x for v in src.values() for x in ([v] if isinstance(v,str) else
     if s not in M:print("no meta",s);continue
     m=M[s];a=re.sub("<[^>]+>","",html.unescape(m["artist"])).strip().split("\n")[0]
     a=short.get(s,re.split(r" from |,|\(|/",a)[0].strip()[:28]);l=m["lic"].replace("Public domain","ملكية عامة").replace("No restrictions","بدون قيود معروفة")
+    if l=="Pexels License":l="Pexels" if a!="Pexels" else "رخصة مجانية"
     cr[s]=[a or "مجهول",l]
 json.dump({"src":src,"cr":cr},open("credits.json","w"),ensure_ascii=False)
 for s,v in cr.items():print(s,v,end=" ; ")

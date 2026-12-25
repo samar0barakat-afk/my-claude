@@ -67,3 +67,5 @@ if __name__=="__main__":
     S=Image.new("RGB",(6*300,390))
     for i in range(5):S.paste(Image.open(f"kid{i+1}.png").resize((300,390)),(i*300,0))
     S.paste(Image.open("young.png").resize((300,390)),(1500,0));S.save("faces.png")
+    for n in ["kid1","kid2","kid3","kid4","kid5","young"]: # darker copies with more contrast, used by the scenes and the thumbnail
+        a=np.asarray(Image.open(n+".png").convert("RGB")).astype(float)/255;Image.fromarray((np.clip((a-.20)/.58,0,1)**.95*.80*255).astype("uint8")).save(n+"d.png")
