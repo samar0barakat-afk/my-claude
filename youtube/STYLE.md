@@ -29,6 +29,14 @@
 - العلو النهائي حوالي -14 LUFS، والذروة تحت -1 dBTP.
 - في التسجيل: Noise Cancellation مقفول دايمًا لأنه بيقطع السين والصاد، والـ Gain لحد ما أعلى كلامها يبقى بين -12 و-6، ومن غير EQ.
 
+- فلتر النبرة رقم 2 بالظبط (`G` هو رفع العلو، كان 17.9 في إنفيلد، ويتحسب لكل تسجيل):
+
+```
+highpass=f=80:poles=2,afftdn=nr=9:nf=-66:tn=0,equalizer=f=180:t=q:w=0.7:g=4,equalizer=f=400:t=q:w=1.1:g=-2,equalizer=f=3000:t=q:w=0.8:g=1,highshelf=f=7000:g=-1.5,acompressor=threshold=-30dB:ratio=1.8:attack=20:release=250:knee=8,volume=GdB,aresample=192000,alimiter=limit=0.8:level=disabled:attack=8:release=200:asc=1,aresample=48000
+```
+
+- السكتات في إنفيلد: زي ما هي قايلاها، بحد أقصى 1.8 ثانية، و0.9 مكان أي جملة اتشالت.
+
 ## الصورة المصغّرة
 
 - 1280×720، حاجة واحدة واضحة في الضلمة وكلمتين أو تلاتة كبار.
