@@ -1,0 +1,8 @@
+# only the small text files of work/ are kept
+work/*
+!work/join.py
+!work/finish.sh
+!work/drop.json
+!work/gap.json
+!work/rows.json
+!work/lines.txt
