@@ -4,7 +4,10 @@
 
 - الحلقة: https://www.youtube.com/watch?v=I7AXOWpC-fA
 - التوقيتات من ملف الحلقة النهائي (`episodes/03-sodder/work/rows.json` على الفرع `claude/trusting-wozniak-l1i7ss`)، والمدد محسوبة بسكريبت.
-- **الرفع (خاص):** اللوحة اترفعت 26 ديسمبر: https://www.youtube.com/watch?v=627xuDc9UAo . العضم والصورة متجهزين في vidIQ، ومستنيين الرفعات المجانية تتجدد الساعة 10 الصبح بتوقيت مصر.
+- **الرفع (خاص):** التلاتة اترفعوا 26 ديسمبر 2026، ومستنيين منها النشر أو الجدولة:
+  - اللوحة: https://www.youtube.com/watch?v=627xuDc9UAo
+  - العضم: https://www.youtube.com/watch?v=KTRxJAxA0N0
+  - الصورة: https://www.youtube.com/watch?v=obsZv5W-Dcc
 
 | # | الشورت | المدة | القصّات | ميعاد مقترح |
 |---|---|---|---|---|
