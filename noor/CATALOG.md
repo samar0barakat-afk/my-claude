@@ -8,4 +8,5 @@ Rewritten on change. One row per item.
 | لوجو وبانر B «قبل الفجر» | branding/proposals/logo-B.png، banner-B.png | مقترح |
 | اللوجو القديم | branding/old-logo.jpg | على القناة |
 | وصف القناة | docs/description.md | مقترح |
-| خطة الفيديوهات | docs/plan.md | مستني أفكارها |
+| خطة الفيديوهات | docs/plan.md | أول 8 مقترحين، مستني موافقتها |
+| بنك الأفكار (28 بند) | docs/ideas.md | مترتب |
