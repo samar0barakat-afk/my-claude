@@ -192,7 +192,7 @@ const S=Z.map(([n,f,tg,hd])=>[n?I(n,-.18):0,f,tg?tag:'',hd]);
 function shadow(x,y,rx,ry,a=.7){c.save();c.translate(x,y);c.scale(1,ry/rx);rg(0,0,rx,'#000',a);c.restore()}
 function draw(i,t){NOW=t;const en=i+1<S.length?S[i+1][0]:END,u=t-S[i][0];used=[];c.save();S[i][1](t,u,cl(u/(en-S[i][0]+.3)));c.restore();return used.slice()}
 function credit(us,lab){const s=[...new Set(us.flatMap(n=>CRD.src[n]||[]))].filter(Boolean);if(!s.length)return lab;if(s.length>2)return(lab?lab+' | ':'')+'المصادر في الوصف';return(lab||'صورة توضيحية')+' | '+s.map(x=>'\u2066'+CRD.cr[x][0]+', '+CRD.cr[x][1]+'\u2069').join(' + ')}
-function frame(t){c.globalAlpha=1;c.globalCompositeOperation='source-over';let i=S.length-1;while(i>0&&S[i][0]>t)i--;const D=.3,u=t-S[i][0];R(0,0,W,H,DK);let us,gb=1;const hb=a=>a.includes('bill')?1:0;
+function frame(t){c.globalAlpha=1;c.globalCompositeOperation='source-over';let i=S.length-1;while(i>0&&S[i][0]>t)i--;const D=.3,u=t-S[i][0];R(0,0,W,H,DK);let us,gb=1;const hb=a=>a.includes('bill')&&!window.SHORTS?1:0;   // darker foot under the burned-in subtitles; the Shorts have none
  if(i>0&&u<D&&!S[i][3]){gb=hb(draw(i-1,t));const kc=c;c=OFF.getContext('2d');c.globalAlpha=1;R(0,0,W,H,DK);us=draw(i,t);c=kc;c.save();c.globalAlpha=ez(u/D);c.drawImage(OFF,0,0);c.restore();gb=lerp(gb,hb(us),ez(u/D))}else{us=draw(i,t);gb=hb(us)}
  for(let k=0;k<30;k++){const x=(rnd(k)*W+t*(6+rnd(k+3)*14)+Math.sin(t*.6+k)*24)%W,y=(rnd(k+50)*H+t*(9+rnd(k+8)*14))%H,r=1+rnd(k+4)*2.2;A(.08+.22*rnd(k+6),()=>{c.fillStyle='#ffe9c8';c.beginPath();c.arc(x,y,r,0,7);c.fill()})}
  c.drawImage(VG,0,0);A(.075,()=>{c.globalCompositeOperation='overlay';const f=Math.floor(t*25);c.globalAlpha=.24;c.drawImage(NZ[f%4],-Math.floor(rnd(f)*300),-Math.floor(rnd(f+9)*300))});
