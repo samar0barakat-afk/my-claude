@@ -19,3 +19,4 @@
 - "prepare handoff" writes `HANDOFF.md`; "resume" reads it. Use the `handoff` skill.
 - Heavy file scans go to the Explore subagent.
 - Work on the YouTube channel ورا البيبان: read `youtube/CHANNEL.md` and `youtube/STYLE.md` (the owner's choices) first, and record any new choice in `STYLE.md`.
+- Work on the YouTube channel طاقة نور (`@noorsenergy`): a separate project. Read `noor/CLAUDE.md` first; it shares only the audio and video tools with ورا البيبان.
