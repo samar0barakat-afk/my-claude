@@ -13,7 +13,7 @@
 | المايك: دليل التسجيل | [maono-recording-guide.md](maono-recording-guide.md) |
 | المايك: نتايج التجربة | [maono-mic-test-results.md](maono-mic-test-results.md) |
 | الربح من فيسبوك | [facebook-monetization.md](facebook-monetization.md) |
-| صورة القناة والبانر («الباب الموارب») وطريقة رفعهم | [channel-branding-upload.md](channel-branding-upload.md) |
+| لوجو وبانر القناة (الباب الموارب) | [channel-branding-door-ajar.md](channel-branding-door-ajar.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
 
