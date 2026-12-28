@@ -1,6 +1,6 @@
 # المرحلة 6: الصور والمونتاج
 
-مهارات مساعدة: `yt-edit` و`ffmpeg-skill` و`remotion-best-practices`. الحدود في `skills.md`.
+مهارات مساعدة: `yt-edit` و`ffmpeg-skill` و`remotion-best-practices`، و`sound-design-film` لأماكن الموسيقى والمؤثرات والسكوت. الحدود في `skills.md`.
 
 الأساس صور واقعية برخصة مسموحة، متلونة غامق وبحركة. اقري `youtube/STYLE.md` الأول: فيه الستايل والموسيقى والألوان اللي هي اختارتها.
 
