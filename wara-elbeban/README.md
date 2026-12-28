@@ -53,6 +53,14 @@
 | لوجو وبانر «خرم المفتاح» (ما اختارتوش) | [اللوجو](channel-logo-keyhole-option.png) · [البانر](channel-banner-keyhole-option.png) |
 | لوجو وبانر «النور تحت الباب» (ما اختارتوش) | [اللوجو](channel-logo-light-under-door-option.png) · [البانر](channel-banner-light-under-door-option.png) |
 | اقتراحات اللوجو والبانر كلها في صورة واحدة | [channel-branding-options-overview.png](channel-branding-options-overview.png) |
+| **أفكار من المحادثات القديمة** (حلقات وعناوين ونشر) | [ideas-from-old-conversations.md](ideas-from-old-conversations.md) |
+| **خطة الحلقات من 4 لـ 20** | [next-episodes-plan.md](next-episodes-plan.md) |
+| المبنى المسكون: سكريبت كامل | [haunted-building-script.md](haunted-building-script.md) |
+| هينتركايفيك: السكريبت، ومعاه أول نسخة من دياتلوف وإنفيلد | [first-three-episodes-scripts.md](first-three-episodes-scripts.md) |
+| دياتلوف: النسخة الطويلة، ونسخة القراية | [الطويلة](dyatlov-script-long-version.md) · [القراية](dyatlov-script-reading-version.md) |
+| إنفيلد: نسخة القراية (18 ديسمبر) | [enfield-script-reading-version.md](enfield-script-reading-version.md) |
+| أطفال سودر: نسخة القراية قبل التسجيل | [sodder-script-reading-version.md](sodder-script-reading-version.md) |
+| MH370: نسخة قراية قديمة (25 ديسمبر، ما تتسجلش) | [mh370-script-reading-version-2026-12-25.md](mh370-script-reading-version-2026-12-25.md) |
 | كل ملف جه من أنهي فرع | [file-sources.md](file-sources.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
