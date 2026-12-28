@@ -8,6 +8,10 @@
 | إنفيلد: سيناريو التسجيل بالوقفات وسطور الصورة | [enfield-recording-script.md](enfield-recording-script.md) |
 | إنفيلد: العنوان والوصف والتاجات النهائية | [enfield-publish.md](enfield-publish.md) |
 | إنفيلد: العناوين المقترحة وسبب الاختيار | [enfield-title-options.md](enfield-title-options.md) |
+| دياتلوف: كل حاجة فين، ولينك آخر نسخة | [dyatlov-overview.md](dyatlov-overview.md) |
+| دياتلوف: السكريبت النهائي والمصادر | [dyatlov-script.md](dyatlov-script.md) |
+| دياتلوف: العنوان والوصف والفصول | [dyatlov-publish.md](dyatlov-publish.md) |
+| دياتلوف: ملاحظات المونتاج | [dyatlov-production-notes.md](dyatlov-production-notes.md) |
 | دياتلوف: حالة الفيديو على يوتيوب والمراجعة | [dyatlov-review-status.md](dyatlov-review-status.md) |
 | إنفيلد: المسودة الأولى للسكريبت (قبل التسجيل) | [enfield-script-first-draft.md](enfield-script-first-draft.md) |
 | طريقة كتابة الحلقات والبحث وراها | [episode-writing-model.md](episode-writing-model.md) |
