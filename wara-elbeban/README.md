@@ -10,6 +10,8 @@
 | MH370: السكريبت | [mh370-script.md](mh370-script.md) |
 | MH370: المصادر | [mh370-sources.md](mh370-sources.md) |
 | MH370: نظريات الإنترنت | [mh370-internet-theories.md](mh370-internet-theories.md) |
+| المايك: دليل التسجيل | [maono-recording-guide.md](maono-recording-guide.md) |
+| المايك: نتايج التجربة | [maono-mic-test-results.md](maono-mic-test-results.md) |
 | الربح من فيسبوك | [facebook-monetization.md](facebook-monetization.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
