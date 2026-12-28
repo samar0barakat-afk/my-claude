@@ -44,7 +44,7 @@
 | روح إنفيلد | ماورائيات | مرفوع **خاص**، وهينزل بعد سودر. البيانات في `publish/02-enfield.md` |
 | أطفال سودر | ملفات غامضة (القسم محتاج تأكيد) | **منشورة** للعامة يوم 25 ديسمبر 2026: [الفيديو](https://www.youtube.com/watch?v=I7AXOWpC-fA). ليها 3 شورتس: اللوحة منشورة، والعضم والصورة مرفوعين. كل حاجة فين: `wara-elbeban/sodder-overview.md`. [السكريبت](https://claude.ai/artifact/KXuhMNgffBQvRt5H7sJNjJ) |
 | طيارة MH370 | ملفات غامضة | السكريبت مستني موافقتها: [النسخة المشوّقة](https://claude.ai/artifact/JwFdeypMA95PDKni4wqgP2). الملفات في `wara-elbeban/` في أصل المشروع |
-| الرحلة 804 (مصر للطيران) | ملفات غامضة (القسم محتاج تأكيد) | سكريبت مصري في `wara-elbeban/ms804-script-egyptian.md`. الطول 12 لـ 14 دقيقة، ومحتاج مراجعة على طريقة البحث والكتابة الجديدة |
+| الرحلة 804 (مصر للطيران) | ملفات غامضة (القسم محتاج تأكيد) | السكريبت اتكتب من جديد يوم 28 ديسمبر 2026 ومستني موافقتها: [الـ Doc](https://claude.ai/artifact/NwA53QG4HYrPyyf5aKsQyc)، ونسخة في `episodes/05-ms804/02-script.md`، والبحث جنبه. القديم في `wara-elbeban/ms804-script-egyptian.md` |
 | هينترقايفيك | حكايات رعب | لسه ما بدأتش |
 
 نسختين إنفيلد على الفرع `claude/beautiful-gates-dgzra5`: ‏`02-enfield.md` و`02-enfield-v2.md`.
