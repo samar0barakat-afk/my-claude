@@ -40,6 +40,20 @@
 | ماري سيليست: الترجمة | [mary-celeste-subtitles.srt](mary-celeste-subtitles.srt) |
 | ماري سيليست: العنوان والوصف والتاجات ورابط يوتيوب | [mary-celeste-publish.md](mary-celeste-publish.md) |
 | ماري سيليست: كود الجرافيكس | [mary-celeste-render/](mary-celeste-render/) |
+| إنفيلد: المسودة التانية (22 ديسمبر) | [enfield-script-second-draft.md](enfield-script-second-draft.md) |
+| إنفيلد: مسودة «الأدلة الأربعة» | [enfield-script-four-evidence-draft.md](enfield-script-four-evidence-draft.md) |
+| إنفيلد: نسخة ملف النشر من فولدر `youtube` | [enfield-publish-working-copy.md](enfield-publish-working-copy.md) |
+| أطفال سودر: نسخة ملف النشر من فولدر `youtube` | [sodder-publish-working-copy.md](sodder-publish-working-copy.md) |
+| أطفال سودر: نسخة خطة الشورتس من فولدر `youtube` | [sodder-shorts-working-copy.md](sodder-shorts-working-copy.md) |
+| MH370: أول مسودة للسكريبت، وأول نسخة من البحث | [السكريبت](mh370-script-first-draft.md) · [البحث](mh370-research-first-draft.md) |
+| MH370: نسخة السكريبت من الفرع (الفرق سطر المصادر بس) | [mh370-script-branch-copy.md](mh370-script-branch-copy.md) |
+| الرحلة 804: السيناريو المصري، وفيه العناوين وأفكار الصورة | [md](ms804-script-egyptian.md) · [Word](ms804-script-egyptian.docx) |
+| الرحلة 804: السيناريو بالفصحى | [ms804-script-standard-arabic.md](ms804-script-standard-arabic.md) |
+| دياتلوف: 3 اقتراحات قديمة للصورة المصغّرة | [الخيمة](dyatlov-thumbnail-draft-a-torn-tent.png) · [آثار الرجلين](dyatlov-thumbnail-draft-b-footprints.png) · [ملف القضية](dyatlov-thumbnail-draft-c-case-file.png) · [التلاتة مع بعض](dyatlov-thumbnail-drafts-overview.png) |
+| لوجو وبانر «خرم المفتاح» (ما اختارتوش) | [اللوجو](channel-logo-keyhole-option.png) · [البانر](channel-banner-keyhole-option.png) |
+| لوجو وبانر «النور تحت الباب» (ما اختارتوش) | [اللوجو](channel-logo-light-under-door-option.png) · [البانر](channel-banner-light-under-door-option.png) |
+| اقتراحات اللوجو والبانر كلها في صورة واحدة | [channel-branding-options-overview.png](channel-branding-options-overview.png) |
+| كل ملف جه من أنهي فرع | [file-sources.md](file-sources.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
 
