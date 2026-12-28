@@ -61,6 +61,11 @@
 | إنفيلد: نسخة القراية (18 ديسمبر) | [enfield-script-reading-version.md](enfield-script-reading-version.md) |
 | أطفال سودر: نسخة القراية قبل التسجيل | [sodder-script-reading-version.md](sodder-script-reading-version.md) |
 | MH370: نسخة قراية قديمة (25 ديسمبر، ما تتسجلش) | [mh370-script-reading-version-2026-12-25.md](mh370-script-reading-version-2026-12-25.md) |
+| إنفيلد: مسودة 17 ديسمبر المعدّلة | [enfield-script-draft-2026-12-17.md](enfield-script-draft-2026-12-17.md) |
+| إنفيلد: أول نسختين من مسودة «الأدلة الأربعة» | [الأولى](enfield-script-four-evidence-first-version.md) · [التانية](enfield-script-four-evidence-second-version.md) |
+| إنفيلد: كود موسيقى البيانو (اترفضت) | [enfield-piano-music-rejected.py](enfield-piano-music-rejected.py) |
+| اللوجو والبانر الأولانيين: ملفات التصميم والألوان | [channel-first-identity-design/](channel-first-identity-design/) |
+| الباب الموارب: نسخة تانية من شرح الرفع، وفيها سبب رفض القديم | [channel-branding-upload.md](channel-branding-upload.md) |
 | كل ملف جه من أنهي فرع | [file-sources.md](file-sources.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:

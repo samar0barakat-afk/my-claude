@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شعار ورا البيبان</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&amp;family=Cairo:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D9CBA3}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div dir="rtl" style="width: 800px; height: 800px; box-sizing: border-box; background: #0E1116; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; font-family: 'Cairo', sans-serif; position: relative; overflow: hidden">
+<svg width="300" height="330" viewBox="0 0 300 330" aria-hidden="true">
+<path d="M30 330 V140 A120 120 0 0 1 270 140 V330" fill="none" stroke="#D9CBA3" stroke-width="10"></path>
+<path d="M62 330 V146 A88 88 0 0 1 238 146 V330 Z" fill="#05070A"></path>
+<rect x="146" y="70" width="8" height="260" fill="{{glow}}" opacity="0.9"></rect>
+<rect x="132" y="70" width="36" height="260" fill="{{glow}}" opacity="0.12"></rect>
+<line x1="62" y1="250" x2="238" y2="250" stroke="#D9CBA3" stroke-width="5" opacity="0.55"></line>
+<line x1="78" y1="282" x2="222" y2="282" stroke="#D9CBA3" stroke-width="5" opacity="0.4"></line>
+<line x1="94" y1="312" x2="206" y2="312" stroke="#D9CBA3" stroke-width="5" opacity="0.25"></line>
+</svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-family: 'Reem Kufi', sans-serif; font-weight: 700; font-size: 96px; line-height: 1.05; color: #D9CBA3">ورا</div>
+<div style="font-family: 'Reem Kufi', sans-serif; font-weight: 500; font-size: 52px; line-height: 1.1; color: {{glow}}">البيبان</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"glow":{"editor":"color","default":"#E0A458","options":["#E0A458","#B5523B","#7F9BB8","#D9CBA3"]},"$preview":{"width":800,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return { glow: this.props.glow ?? '#E0A458' };
+}
+}
+</script>
+</body>
+</html>

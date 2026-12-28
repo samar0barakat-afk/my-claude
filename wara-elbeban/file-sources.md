@@ -36,6 +36,19 @@
 | `sodder-script-reading-version.md` | «حلقة أطفال عائلة سودر: نسخة القراية» |
 | `ideas-from-old-conversations.md` | محادثات قديمة، ومستند «كل اللي وصلنا له»، وقوايم الأفكار الأسبوعية |
 
+## ملفات اتضافت في المراجعة الأخيرة
+
+| الملف | المصدر |
+|---|---|
+| `enfield-script-draft-2026-12-17.md` | نسخة قديمة من `youtube/scripts/02-enfield.md` (commit ‏`86d981b`) |
+| `enfield-script-four-evidence-first-version.md` | نسخة قديمة من `youtube/scripts/02-enfield-v2.md` (commit ‏`885aa8c`) |
+| `enfield-script-four-evidence-second-version.md` | نفس الملف (commit ‏`07e887b`) |
+| `enfield-piano-music-rejected.py` | `youtube/episodes/02-enfield/video/music.py` (commit ‏`80dd949`)، اتشال لما الموسيقى اتغيرت |
+| `channel-branding-upload.md` | نسخة قديمة من شرح الرفع (commit ‏`ae38acb`) |
+| `channel-first-identity-design/` | مستند التصميم «ورا البيبان — الهوية البصرية» (13 ديسمبر) |
+
+النسخ الأقدم من أكواد المونتاج وملفات النشر، اللي الفرق فيها تعديلات شغل، محفوظة في تاريخ GitHub.
+
 ## ملفات كانت في الفولدر قبل كده
 
 | الملفات | الفرع |
