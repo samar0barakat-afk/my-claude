@@ -1,6 +1,6 @@
 # المرحلة 2: السيناريو
 
-مهارات مساعدة: `yt-script` للبدايات، و`faceless-long-video` لتركيبة الحلقة. الحدود في `skills.md`.
+مهارات مساعدة: `yt-script` للبدايات، و`faceless-long-video` و`documentary-script` و`youtube-scriptwriting` لتركيبة الحلقة، و`masry-writing` و`lahja` و`humanizer-ar-egt` للغة. الحدود في `skills.md`.
 
 ما يبدأش قبل ما «بوابة البحث» تعدي وهي توافق على الزاوية.
 
