@@ -11,6 +11,13 @@
 | دياتلوف: حالة الفيديو على يوتيوب والمراجعة | [dyatlov-review-status.md](dyatlov-review-status.md) |
 | إنفيلد: المسودة الأولى للسكريبت (قبل التسجيل) | [enfield-script-first-draft.md](enfield-script-first-draft.md) |
 | طريقة كتابة الحلقات والبحث وراها | [episode-writing-model.md](episode-writing-model.md) |
+| أطفال سودر: كل حاجة فين | [sodder-overview.md](sodder-overview.md) |
+| أطفال سودر: الكلام النهائي زي ما اتقال | [sodder-script.md](sodder-script.md) |
+| أطفال سودر: الترجمة بالتوقيت | [sodder-subtitles.srt](sodder-subtitles.srt) |
+| أطفال سودر: العنوان والوصف والتاجات النهائية | [sodder-publish.md](sodder-publish.md) |
+| أطفال سودر: الشورتس التلاتة | [sodder-shorts.md](sodder-shorts.md) |
+| أطفال سودر: الصورة المصغّرة | [sodder-thumbnail.jpg](sodder-thumbnail.jpg) |
+| أطفال سودر: مصادر الصور ورخصها | [sodder-photo-sources.md](sodder-photo-sources.md) |
 | MH370: السكريبت | [mh370-script.md](mh370-script.md) |
 | MH370: المصادر | [mh370-sources.md](mh370-sources.md) |
 | MH370: نظريات الإنترنت | [mh370-internet-theories.md](mh370-internet-theories.md) |
