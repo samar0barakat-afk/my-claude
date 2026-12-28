@@ -29,6 +29,13 @@
 | أحسن وقت للنشر (اقتراح، مش قرار) | [best-time-to-post.md](best-time-to-post.md) |
 | المايك: ترشيحات الشراء الأولى | [mic-buying-options.md](mic-buying-options.md) |
 | سجل محادثة 17 ديسمبر (قديم) | [session-2026-12-17-handoff.md](session-2026-12-17-handoff.md) |
+| تأسيس القناة: المجال والمنافسين والاسم والربط (13 ديسمبر) | [channel-setup-2026-12-13.md](channel-setup-2026-12-13.md) |
+| لوجو وبانر القناة الأولانيين (الباب المقوّس) | [channel-logo-arch-light.png](channel-logo-arch-light.png) · [channel-banner-arch-light.png](channel-banner-arch-light.png) |
+| ماري سيليست: الفيديو القصير النهائي | [mary-celeste-short.mp4](mary-celeste-short.mp4) |
+| ماري سيليست: السيناريو والمشاهد والمصادر | [mary-celeste-script.md](mary-celeste-script.md) |
+| ماري سيليست: الترجمة | [mary-celeste-subtitles.srt](mary-celeste-subtitles.srt) |
+| ماري سيليست: العنوان والوصف والتاجات ورابط يوتيوب | [mary-celeste-publish.md](mary-celeste-publish.md) |
+| ماري سيليست: كود الجرافيكس | [mary-celeste-render/](mary-celeste-render/) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
 
