@@ -11,6 +11,7 @@
 | MH370: المصادر | [mh370-sources.md](mh370-sources.md) |
 | MH370: نظريات الإنترنت | [mh370-internet-theories.md](mh370-internet-theories.md) |
 | الربح من فيسبوك | [facebook-monetization.md](facebook-monetization.md) |
+| صورة القناة والبانر («الباب الموارب») وطريقة رفعهم | [channel-branding-upload.md](channel-branding-upload.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
 
