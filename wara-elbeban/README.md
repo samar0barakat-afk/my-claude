@@ -13,6 +13,10 @@
 | المايك: دليل التسجيل | [maono-recording-guide.md](maono-recording-guide.md) |
 | المايك: نتايج التجربة | [maono-mic-test-results.md](maono-mic-test-results.md) |
 | الربح من فيسبوك | [facebook-monetization.md](facebook-monetization.md) |
+| زيادة المشاهدات: نصايح عامة | [growth-views-tips.md](growth-views-tips.md) |
+| أحسن وقت للنشر (اقتراح، مش قرار) | [best-time-to-post.md](best-time-to-post.md) |
+| المايك: ترشيحات الشراء الأولى | [mic-buying-options.md](mic-buying-options.md) |
+| سجل محادثة 17 ديسمبر (قديم) | [session-2026-12-17-handoff.md](session-2026-12-17-handoff.md) |
 
 تعريف القناة واختيارات صاحبتها ليهم نسخة واحدة بس، عشان ما يبقاش فيه نسختين مختلفتين:
 
