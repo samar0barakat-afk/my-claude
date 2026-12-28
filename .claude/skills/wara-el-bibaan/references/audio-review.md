@@ -1,5 +1,7 @@
 # المرحلتين 4 و5: تنضيف الصوت ومراجعته
 
+مهارات مساعدة: `audio-production` و`qwencleo-asr` و`claude-ears`. الحدود في `skills.md`.
+
 `S=.claude/skills/wara-el-bibaan/scripts` و`EP` هو فولدر الحلقة.
 
 ## 4. التنضيف
