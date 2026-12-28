@@ -5,9 +5,11 @@
 | الموضوع | الملف |
 |---|---|
 | إنفيلد: كل حاجة فين | [enfield-overview.md](enfield-overview.md) |
+| إنفيلد: سيناريو التسجيل بالوقفات وسطور الصورة | [enfield-recording-script.md](enfield-recording-script.md) |
 | إنفيلد: العنوان والوصف والتاجات النهائية | [enfield-publish.md](enfield-publish.md) |
 | إنفيلد: العناوين المقترحة وسبب الاختيار | [enfield-title-options.md](enfield-title-options.md) |
 | إنفيلد: المسودة الأولى للسكريبت (قبل التسجيل) | [enfield-script-first-draft.md](enfield-script-first-draft.md) |
+| طريقة كتابة الحلقات والبحث وراها | [episode-writing-model.md](episode-writing-model.md) |
 | MH370: السكريبت | [mh370-script.md](mh370-script.md) |
 | MH370: المصادر | [mh370-sources.md](mh370-sources.md) |
 | MH370: نظريات الإنترنت | [mh370-internet-theories.md](mh370-internet-theories.md) |
