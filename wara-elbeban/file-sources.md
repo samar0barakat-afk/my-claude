@@ -20,6 +20,22 @@
 | `sodder-shorts-working-copy.md` | `main`، نسخة من `youtube/publish/03-sodder-shorts.md` |
 | `ms804-script-egyptian.md` و`ms804-script-egyptian.docx` و`ms804-script-standard-arabic.md` | مش من فرع: من فولدر `slaude` على الكمبيوتر |
 
+## ملفات اتضافت من المحادثات والمستندات القديمة
+
+مش من فروع: من مستندات Claude الخاصة بصاحبة القناة.
+
+| الملف | المستند |
+|---|---|
+| `next-episodes-plan.md` | «خطة الحلقات الخمسة الجاية» |
+| `haunted-building-script.md` | «حلقة المبنى المسكون» |
+| `first-three-episodes-scripts.md` | «سكريبتات أول ٣ حلقات» |
+| `mh370-script-reading-version-2026-12-25.md` | «حلقة طيارة MH370: نسخة القراية» |
+| `dyatlov-script-long-version.md` | «لغز ممر دياتلوف (النسخة الطويلة)» |
+| `dyatlov-script-reading-version.md` | «دياتلوف — للقراية» |
+| `enfield-script-reading-version.md` | «حلقة إنفيلد: نسخة القراية» |
+| `sodder-script-reading-version.md` | «حلقة أطفال عائلة سودر: نسخة القراية» |
+| `ideas-from-old-conversations.md` | محادثات قديمة، ومستند «كل اللي وصلنا له»، وقوايم الأفكار الأسبوعية |
+
 ## ملفات كانت في الفولدر قبل كده
 
 | الملفات | الفرع |
