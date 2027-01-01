@@ -20,6 +20,9 @@
 | أطفال سودر: الترجمة بالتوقيت | [sodder-subtitles.srt](sodder-subtitles.srt) |
 | أطفال سودر: العنوان والوصف والتاجات النهائية | [sodder-publish.md](sodder-publish.md) |
 | أطفال سودر: الشورتس التلاتة | [sodder-shorts.md](sodder-shorts.md) |
+| أطفال سودر: فيديو شورت اللوحة | [sodder-short-1-lawha.mp4](sodder-short-1-lawha.mp4) |
+| أطفال سودر: فيديو شورت العضم | [sodder-short-2-adm.mp4](sodder-short-2-adm.mp4) |
+| أطفال سودر: فيديو شورت الصورة | [sodder-short-3-soora.mp4](sodder-short-3-soora.mp4) |
 | أطفال سودر: الصورة المصغّرة | [sodder-thumbnail.jpg](sodder-thumbnail.jpg) |
 | أطفال سودر: مصادر الصور ورخصها | [sodder-photo-sources.md](sodder-photo-sources.md) |
 | MH370: السكريبت | [mh370-script.md](mh370-script.md) |
